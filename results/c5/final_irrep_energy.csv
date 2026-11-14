@@ -1,0 +1,16 @@
+step,feature,irrep,dimension,energy,recovered_multiplicity,side_recovered_multiplicity
+500,effective_left,trivial,1,0.028171097794521403,0,0
+500,effective_left,k=1,2,0.4166678253842582,0,0
+500,effective_left,k=2,2,0.5551610768212205,1,1
+500,effective_right,trivial,1,0.017764370890711305,0,0
+500,effective_right,k=1,2,0.2664455993220976,0,0
+500,effective_right,k=2,2,0.7157900297871912,1,1
+500,unembed,trivial,1,0.043400640417307436,0,
+500,unembed,k=1,2,0.4852996277662293,1,
+500,unembed,k=2,2,0.4712997318164636,0,
+500,embed_left,trivial,1,0.0758433233839558,0,0
+500,embed_left,k=1,2,0.42451298073542076,0,0
+500,embed_left,k=2,2,0.49964369588062346,1,1
+500,embed_right,trivial,1,0.07300567232993788,0,0
+500,embed_right,k=1,2,0.3120764342541068,0,0
+500,embed_right,k=2,2,0.6149178934159553,1,1

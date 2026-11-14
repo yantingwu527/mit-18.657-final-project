@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+*.log
+*history*
+*History*
+final_project_note.pdf
+runs/
