@@ -21,8 +21,12 @@ SETTINGS = {
 
 
 class CompositionMLP(nn.Module):
-    def __init__(self, order: int, embedding_dim: int, hidden_dim: int):
+    def __init__(
+        self, order: int, embedding_dim: int, hidden_dim: int, *, embedding: str = "separate"
+    ):
         super().__init__()
+        if embedding not in {"separate", "shared"}:
+            raise ValueError(f"Invalid embedding mode {embedding!r}.")
         self.embed_left = nn.Embedding(order, embedding_dim)
         self.embed_right = nn.Embedding(order, embedding_dim)
         self.hidden = nn.Linear(2 * embedding_dim, hidden_dim, bias=False)
@@ -32,11 +36,22 @@ class CompositionMLP(nn.Module):
             fan_in = layer.weight.shape[1]
             nn.init.normal_(layer.weight, std=fan_in ** -0.5)
 
+        # Give paired runs identical initial A, B, U and left embeddings.
+        self.embedding = embedding
+        if embedding == "shared":
+            self.embed_shared = self.embed_left
+            del self.embed_left, self.embed_right
+
     def forward(self, a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
         # The first maps are independent; compute each once per group element.
         left_weight, right_weight = self.hidden.weight.chunk(2, dim=1)
-        left = F.linear(self.embed_left.weight, left_weight)
-        right = F.linear(self.embed_right.weight, right_weight)
+        if self.embedding == "shared":
+            left_embeddings = right_embeddings = self.embed_shared.weight
+        else:
+            left_embeddings = self.embed_left.weight
+            right_embeddings = self.embed_right.weight
+        left = F.linear(left_embeddings, left_weight)
+        right = F.linear(right_embeddings, right_weight)
         return self.unembed(torch.relu(F.embedding(a, left) + F.embedding(b, right)))
 
 
@@ -61,7 +76,11 @@ def save_checkpoint(path: Path, step: int, model: nn.Module, optimizer: torch.op
 
 def run(args: argparse.Namespace) -> None:
     fraction, default_steps, embedding_dim, hidden_dim = SETTINGS[args.group]
+    embedding_dim = embedding_dim if args.embedding_dim is None else args.embedding_dim
+    hidden_dim = hidden_dim if args.hidden_dim is None else args.hidden_dim
     steps = default_steps if args.steps is None else args.steps
+    if embedding_dim <= 0 or hidden_dim <= 0:
+        raise ValueError("Embedding dimension and hidden width must be positive.")
     if steps <= 0 or args.log_every <= 0 or args.checkpoint_every <= 0:
         raise ValueError("Steps and logging/checkpoint intervals must be positive.")
     torch.manual_seed(args.seed)
@@ -71,7 +90,8 @@ def run(args: argparse.Namespace) -> None:
     train_indices, heldout_indices = split_pairs(len(table), fraction, args.split_seed)
     train_data = data_for(table, train_indices, device)
     heldout_data = data_for(table, heldout_indices, device)
-    model = CompositionMLP(len(table), embedding_dim, hidden_dim).to(device)
+    model = CompositionMLP(len(table), embedding_dim, hidden_dim, embedding=args.embedding).to(device)
+    parameter_count = sum(parameter.numel() for parameter in model.parameters())
     lr = 0.001
     betas = (0.9, 0.98)
     optimizer = torch.optim.AdamW(
@@ -87,7 +107,8 @@ def run(args: argparse.Namespace) -> None:
     metrics_path = output / "metrics.csv"
     metadata = {
         "group": args.group, "order": len(table), "embedding_dim": embedding_dim,
-        "hidden_dim": hidden_dim, "train_fraction": fraction,
+        "hidden_dim": hidden_dim, "embedding": args.embedding, "parameter_count": parameter_count,
+        "train_fraction": fraction,
         "train_count": len(train_indices), "heldout_count": len(heldout_indices),
         "seed": args.seed, "label_seed": args.label_seed, "split_seed": args.split_seed,
         "weight_decay": args.weight_decay, "learning_rate": lr, "betas": list(betas),
@@ -97,6 +118,14 @@ def run(args: argparse.Namespace) -> None:
     }
     if args.resume:
         previous = json.loads(metadata_path.read_text())
+        previous.setdefault("embedding", "separate")
+        if previous["embedding"] == "separate":
+            old_order = previous["order"]
+            old_dim = previous["embedding_dim"]
+            old_width = previous["hidden_dim"]
+            previous.setdefault(
+                "parameter_count", 2 * old_order * old_dim + 2 * old_dim * old_width + old_order * old_width,
+            )
         if metadata != previous:
             raise ValueError("Resume requires the same group, training settings, and device.")
         latest = sorted(check_dir.glob("step_*.pt"))[-1]
@@ -155,6 +184,9 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
     parser.add_argument("--steps", type=int)
+    parser.add_argument("--embedding", choices=("separate", "shared"), default="separate")
+    parser.add_argument("--embedding-dim", type=int)
+    parser.add_argument("--hidden-dim", type=int)
     parser.add_argument("--seed", type=int, default=2)
     parser.add_argument("--label-seed", type=int, default=4)
     parser.add_argument("--split-seed", type=int, default=5)

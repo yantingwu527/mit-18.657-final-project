@@ -99,3 +99,98 @@ right operand spaces using their corresponding one-sided actions. Character
 information is used afterward to identify the extracted blocks. Faithfulness
 measures whether different group elements give distinct transformations on the
 recovered space.
+
+## Shared embedding comparison on S5
+
+The shared model looks up both operands in one learned table $E$. Its forward
+pass is $U\,\mathrm{ReLU}(AE(g)+BE(h))$, where $A$ and $B$ are trained
+independently and $E(g)$ denotes the embedding of label $g$. The separate
+model uses an independent lookup table for each operand. In column-vector
+notation the embedding map is $L\in\mathbb{R}^{d\times120}$, with
+$E(g)=L\,\mathbf{1}_g$ for the one-hot vector $\mathbf{1}_g$. PyTorch stores
+the lookup table as $E=L^\top$.
+
+| Embedding dimension $d$ | Hidden width $m$ | Each of $A,B$ | $E$ in PyTorch | $U$ in PyTorch | Separate parameters | Shared parameters |
+| ---: | ---: | --- | --- | --- | ---: | ---: |
+| 256 | 128 | $128\times256$ | $120\times256$ | $120\times128$ | 142,336 | 111,616 |
+| 384 | 192 | $192\times384$ | $120\times384$ | $120\times192$ | 262,656 | 216,576 |
+
+Each pair uses the same 5,760 training and 8,640 held-out examples, as well as
+the same relabeling, optimizer, and 250,000 updates. Within a width and seed, the
+models start with identical $A,B,U$ and left embeddings. Sharing uses that left
+table at both positions from the first update. We use seeds 2, 3, and 4 and
+include the original S5 run as the separate 256/128 baseline at seed 2.
+At both widths, $d$ is at least the number of group elements. A shared table
+whose rows are linearly independent can realize any pair of effective input
+tables through separate $A$ and $B$. The comparison therefore tests how sharing
+changes the learned factorization and training dynamics, including how weight
+decay acts on the two parameterizations.
+
+| Embedding / hidden size | Seed | Separate steps to 99% | Shared steps to 99% | Shared minus separate |
+| --- | ---: | ---: | ---: | ---: |
+| 256 / 128 | 2 | 68,800 | 75,200 | +6,400 |
+| 256 / 128 | 3 | 75,400 | 55,900 | −19,500 |
+| 256 / 128 | 4 | 135,200 | 119,400 | −15,800 |
+| 384 / 192 | 2 | 32,100 | 22,900 | −9,200 |
+| 384 / 192 | 3 | 33,000 | 45,000 | +12,000 |
+| 384 / 192 | 4 | 43,700 | 38,300 | −5,400 |
+
+Here 99% refers to held-out accuracy. All 12 runs finished at 100% on held-out
+pairs. Sharing reached the threshold earlier in four of six paired runs and
+had higher final held-out cross-entropy in four. The median paired change in
+steps was −15,800 at 256/128 and −5,400 at 384/192. Increasing both dimensions
+advanced the threshold for every tested seed in each architecture.
+
+In every separate run, each raw embedding followed the action of its own
+operand side more closely than the opposite action. At 256/128, the shared
+models for seeds 2 and 3 each recovered a 17-dimensional space invariant
+under both actions, containing sign and the full standard matrix-coefficient
+block. The recovered space retained about 98.6% of the centered embedding
+energy. Fitted on 80 source elements, the left and right actions had less than
+0.008 relative prediction error on the 40 remaining source elements in the
+original principal-component scale. Across the other four shared runs, the
+recovered spaces retained about 58% to 99% of the energy, and the corresponding
+probe errors ranged from 0.41 to 0.81. With three initialization seeds at each
+width and one data split, these results show how much the learned structure
+can vary even when final prediction accuracy is the same.
+
+[Accuracy curves](results/s5_embedding_comparison/learning_curves.png) ·
+[Loss curves](results/s5_embedding_comparison/loss_curves.png) ·
+[Paired outcomes](results/s5_embedding_comparison/paired_outcomes.png) ·
+[Translation diagnostics](results/s5_embedding_comparison/translation_diagnostics.png) ·
+[Raw embedding trajectories](results/s5_embedding_comparison/raw_translation_curves.png) ·
+[Comparison summary](results/s5_embedding_comparison/comparison_summary.json)
+
+Training reports the first recorded step at which held-out top-1 accuracy
+reaches 99%, along with the final accuracy and cross-entropy. The translation
+probe fits each action on 80 source elements and evaluates on 40 other source
+elements. It uses up to 17 feature directions fitted to the source split and
+compares with a shuffled-label control of the same rank. The probe uses the known
+group table and checks the fitted maps before projector correction, including
+the composition law and whether the two actions commute. Some targets of
+fitting equations are held-out source rows, so this assesses transfer across
+source elements and does not treat their embeddings as unseen data. The probe
+reports the retained energy because different features can concentrate in
+different numbers of directions. The probe reports prediction error in both
+whitened coordinates and the original principal-component scale. Whitening
+puts weak and strong directions on equal footing. Original-scale error gives
+more weight to directions that account for more variation in the embedding.
+
+To reproduce all six pairs in a fresh run directory:
+
+```sh
+root=runs/s5_embedding_reproduction
+for d in 256 384; do
+    m=$((d / 2))
+    for seed in 2 3 4; do
+        for mode in separate shared; do
+            run="$root/d$d-m$m-$mode-seed$seed"
+            python train.py S5 --device mps --embedding "$mode" --embedding-dim "$d" \
+                --hidden-dim "$m" --seed "$seed" --checkpoint-every 5000 --output "$run"
+            OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analyze.py "$run" \
+                --translation-probe --probe-fixed-rank --probe-rank-cap 17
+        done
+    done
+done
+python compare_embeddings.py --output "$root/report" "$root"/d*-seed[234]
+```

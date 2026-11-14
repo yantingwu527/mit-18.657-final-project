@@ -20,6 +20,7 @@ FEATURES = {
     "unembed": ("Output weights", "#534891"),
     "embed_left": ("Raw left embedding", "#007C70"),
     "embed_right": ("Raw right embedding", "#805018"),
+    "embed_shared": ("Raw shared embedding", "#007C70"),
 }
 IRREP_COLORS = ("#255D99", "#D67522", "#007C70", "#9C4389", "#958229",
                 "#665BA8", "#A84F36", "#5D8CBA")

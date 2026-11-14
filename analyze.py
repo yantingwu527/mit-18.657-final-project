@@ -9,8 +9,9 @@ from pathlib import Path
 import numpy as np
 
 
-FEATURES = ("effective_left", "effective_right", "unembed", "embed_left", "embed_right")
-MODEL_KEYS = ("embed_left.weight", "embed_right.weight", "hidden.weight", "unembed.weight")
+FEATURES = ("effective_left", "effective_right", "unembed", "embed_left", "embed_right", "embed_shared")
+SEPARATE_KEYS = ("embed_left.weight", "embed_right.weight")
+SHARED_KEY = "embed_shared.weight"
 
 
 @dataclass
@@ -93,25 +94,36 @@ def build_actions(table):
 def load_checkpoint(path):
     if path.suffix == ".npz":
         with np.load(path, allow_pickle=False) as checkpoint:
-            return int(checkpoint["step"].item()), [checkpoint[key] for key in MODEL_KEYS]
+            embedding_keys = (SHARED_KEY,) if SHARED_KEY in checkpoint else SEPARATE_KEYS
+            keys = (*embedding_keys, "hidden.weight", "unembed.weight")
+            return int(checkpoint["step"].item()), {key: checkpoint[key] for key in keys}
 
     import torch
 
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    return int(checkpoint["step"]), [checkpoint["model"][key].detach().numpy() for key in MODEL_KEYS]
+    model = checkpoint["model"]
+    embedding_keys = (SHARED_KEY,) if SHARED_KEY in model else SEPARATE_KEYS
+    keys = (*embedding_keys, "hidden.weight", "unembed.weight")
+    return int(checkpoint["step"]), {key: model[key].detach().numpy() for key in keys}
 
 
 def model_features(weights):
-    embed_left, embed_right, hidden, unembed = (np.asarray(w, dtype=np.float64) for w in weights)
+    weights = {key: np.asarray(weight, dtype=np.float64) for key, weight in weights.items()}
+    if SHARED_KEY in weights:
+        embed_left = embed_right = weights[SHARED_KEY]
+        embeddings = {"embed_shared": embed_left}
+    else:
+        embed_left, embed_right = (weights[key] for key in SEPARATE_KEYS)
+        embeddings = {"embed_left": embed_left, "embed_right": embed_right}
+    hidden = weights["hidden.weight"]
     embed_dim = embed_left.shape[1]
     effective_left = embed_left @ hidden[:, :embed_dim].T
     effective_right = embed_right @ hidden[:, embed_dim:].T
     return {
         "effective_left": effective_left,
         "effective_right": effective_right,
-        "unembed": unembed,
-        "embed_left": embed_left,
-        "embed_right": embed_right,
+        "unembed": weights["unembed.weight"],
+        **embeddings,
     }
 
 
@@ -272,6 +284,146 @@ def reference_energy(feature, corrected, reference, side_basis=None):
         }
 
 
+@dataclass
+class TranslationProbe:
+    fit_sources: np.ndarray
+    heldout_sources: np.ndarray
+    shuffled_labels: np.ndarray
+    relation_pairs: np.ndarray
+    rank_cap: int
+    energy: float
+    fixed_rank: bool
+    ridge: float
+
+
+def build_translation_probe(size, args):
+    # A seed independent of supervised training fixes the same split, null,
+    # and relation sample at each checkpoint and for each architecture.
+    split_rng, shuffle_rng, relation_rng = (
+        np.random.default_rng(seed) for seed in np.random.SeedSequence(args.probe_seed).spawn(3)
+    )
+    source_order = split_rng.permutation(size)
+    fit_count = min(size - 1, max(4, 2 * size // 3))
+    if size * size <= args.probe_relation_samples:
+        relation_pairs = np.arange(size * size)
+    else:
+        relation_pairs = np.sort(relation_rng.choice(size * size, args.probe_relation_samples, replace=False))
+    return TranslationProbe(
+        np.sort(source_order[:fit_count]),
+        np.sort(source_order[fit_count:]),
+        shuffle_rng.permutation(size),
+        relation_pairs,
+        min(args.probe_rank_cap, fit_count // 2),
+        args.energy,
+        args.probe_fixed_rank,
+        args.probe_ridge,
+    )
+
+
+def probe_svd(feature, fit_sources):
+    center = feature[fit_sources].mean(axis=0)
+    centered = feature - center
+    fit_centered = centered[fit_sources]
+    _, singular_values, directions = np.linalg.svd(fit_centered, full_matrices=False)
+    tolerance = max(
+        1e-10 * singular_values[0],
+        np.finfo(float).eps * max(fit_centered.shape) * np.linalg.norm(feature[fit_sources]),
+    )
+    return centered, singular_values, directions, np.count_nonzero(singular_values > tolerance)
+
+
+def probe_coordinates(svd, rank, fit_count):
+    centered, singular_values, directions, _ = svd
+    # Whitening sets empirical fit-source variance to one on each kept axis.
+    scales = np.sqrt(fit_count) / singular_values[:rank]
+    return (centered @ directions[:rank].T) * scales
+
+
+def fit_probe_actions(coordinates, destinations, probe, original_scale):
+    """Regress translated coordinates from source coordinates, before correction."""
+    rank = coordinates.shape[1]
+    sources = np.column_stack((coordinates, np.ones(len(coordinates))))
+    fit_sources = sources[probe.fit_sources]
+    fit_targets = coordinates[destinations[:, probe.fit_sources]]
+    # X contains one row per source and a final intercept column. Solve
+    # (XᵀX + nλ diag(I,0)) C_h = Xᵀ Y_h. The intercept keeps exact actions
+    # attainable when the fitted center differs from the group-wide mean.
+    penalty = np.diag([probe.ridge] * rank + [0.0]) * len(fit_sources)
+    gram = fit_sources.T @ fit_sources + penalty
+    coefficients = np.linalg.solve(gram, fit_sources.T @ fit_targets)
+
+    def relative_error(indices, scale=1):
+        target = coordinates[destinations[:, indices]]
+        target_norm = np.linalg.norm(target * scale)
+        error = np.linalg.norm((sources[indices] @ coefficients - target) * scale)
+        return float(error / target_norm) if target_norm else None
+
+    actions = np.zeros((len(coordinates), rank + 1, rank + 1))
+    actions[:, :rank, :] = coefficients.swapaxes(1, 2)
+    actions[:, rank, rank] = 1
+    return actions, {
+        "fit_relative_rmse": relative_error(probe.fit_sources),
+        "heldout_relative_rmse": relative_error(probe.heldout_sources),
+        "heldout_original_scale_relative_rmse": relative_error(probe.heldout_sources, original_scale),
+    }
+
+
+def probe_defects(coordinates, actions, probe, original_scale):
+    size, rank = coordinates.shape
+    first, second = np.divmod(probe.relation_pairs, size)
+    fitted = {}
+    errors = {}
+    # For column coordinates, h acts by g -> hg on the left or g -> g h^-1
+    # on the right. This gives the same h,k -> hk composition on both sides.
+    for side, destinations in (("left", actions.table), ("right", actions.right[actions.inverse])):
+        matrices, errors[side] = fit_probe_actions(coordinates, destinations, probe, original_scale)
+        fitted[side] = matrices
+        errors[side]["identity_error"] = float(np.linalg.norm(matrices[actions.identity] - np.eye(rank + 1))
+                                                / np.sqrt(rank))
+        product = matrices[first] @ matrices[second]
+        target = matrices[actions.table[first, second]]
+        errors[side]["composition_error"] = float(np.linalg.norm(product - target) / np.sqrt(len(first) * rank))
+
+    left, right = fitted["left"][first], fitted["right"][second]
+    commutation = float(np.linalg.norm(left @ right - right @ left) / np.sqrt(len(first) * rank))
+    for metrics in errors.values():
+        metrics["commutation_error"] = commutation
+    return errors
+
+
+def probe_feature(feature, actions, probe):
+    svd = probe_svd(feature, probe.fit_sources)
+    null_svd = probe_svd(feature[probe.shuffled_labels], probe.fit_sources)
+    rank = min(svd[3], null_svd[3], probe.rank_cap)
+    energy = svd[1] ** 2
+    if rank and not probe.fixed_rank:
+        rank = min(rank, int(np.searchsorted(np.cumsum(energy) / energy.sum(), probe.energy)) + 1)
+
+    if rank:
+        count = len(probe.fit_sources)
+        measured = probe_defects(probe_coordinates(svd, rank, count), actions, probe, svd[1][:rank])
+        null = probe_defects(probe_coordinates(null_svd, rank, count), actions, probe, null_svd[1][:rank])
+        retained_energy = float(energy[:rank].sum() / energy.sum())
+    else:
+        unavailable = dict.fromkeys((
+            "fit_relative_rmse", "heldout_relative_rmse", "heldout_original_scale_relative_rmse",
+            "identity_error", "composition_error", "commutation_error",
+        ))
+        measured = null = {"left": unavailable, "right": unavailable}
+        retained_energy = 0.0
+
+    for side, metrics in measured.items():
+        yield {
+            "side": side,
+            "rank": int(rank),
+            "retained_energy": retained_energy,
+            "fit_source_count": len(probe.fit_sources),
+            "heldout_source_count": len(probe.heldout_sources),
+            **metrics,
+            **{f"null_{key}": value for key, value in null[side].items()},
+        }
+
+
 def select_characters(coefficient, minimum_fraction):
     amplitude = np.abs(coefficient)
     return (amplitude > 0) & (amplitude >= minimum_fraction * amplitude.max())
@@ -393,19 +545,28 @@ def analyze_run(args):
     if args.latest:
         steps = steps[-1:]
 
-    diagnostics, energies, logits = [], [], []
+    diagnostics, energies, logits, translation_probes = [], [], [], []
+    probe = build_translation_probe(size, args) if args.translation_probe else None
+    feature_names = args.features
     final_rep = {"step": np.array(steps[-1])}
-    for saved_step in steps:
+    for index, saved_step in enumerate(steps):
         step, weights = load_checkpoint(paths[saved_step])
         features = model_features(weights)
-        for name in args.features:
-            side = None if name == "unembed" else name.rsplit("_", maxsplit=1)[-1]
+        if feature_names is None:
+            feature_names = list(features)
+        for name in feature_names:
+            if name not in features:
+                raise ValueError(f"Feature {name} is unavailable at step {step}. Choose from {', '.join(features)}")
+            side = None if name in ("unembed", "embed_shared") else name.rsplit("_", maxsplit=1)[-1]
             measures, corrected, side_basis = extract_feature(
                 features[name], actions, shuffle, args.energy, rank_cap, side
             )
             diagnostics.append({"step": step, "feature": name, **measures})
             for info in reference_energy(features[name], corrected, reference, side_basis):
                 energies.append({"step": step, "feature": name, **info})
+            if probe is not None and (index % args.probe_stride == 0 or saved_step == steps[-1]):
+                for probes in probe_feature(features[name], actions, probe):
+                    translation_probes.append({"step": step, "feature": name, **probes})
             diagnostics[-1].update(
                 left_representation_error=None, right_representation_error=None, side_representation_error=None
             )
@@ -434,11 +595,13 @@ def analyze_run(args):
     save_csv(run_dir / "irrep_energy.csv", energies)
     if logits:
         save_csv(run_dir / "logits_characters.csv", logits)
+    if translation_probes:
+        save_csv(run_dir / "translation_probe.csv", translation_probes)
     np.savez_compressed(run_dir / "extracted_representations.npz", **final_rep)
     summary = {
         "group": group,
         "steps_analyzed": steps,
-        "features": args.features,
+        "features": feature_names,
         "energy_target": args.energy,
         "rank_cap": rank_cap,
         "projector_eigenvalue_threshold": 0.5,
@@ -450,6 +613,24 @@ def analyze_run(args):
             if row["step"] == steps[-1] and (row["recovered_multiplicity"] or row["side_recovered_multiplicity"])
         ],
     }
+    if probe is not None:
+        summary["translation_probe"] = {
+            "seed": args.probe_seed,
+            "fit_source_labels": probe.fit_sources.tolist(),
+            "heldout_source_labels": probe.heldout_sources.tolist(),
+            "null_label_permutation": probe.shuffled_labels.tolist(),
+            "relation_pair_count": len(probe.relation_pairs),
+            "rank_cap": probe.rank_cap,
+            "fit_energy_target": None if probe.fixed_rank else probe.energy,
+            "ridge": probe.ridge,
+            "checkpoint_stride": args.probe_stride,
+            "coordinates": "Truncated SVD and whitening fitted on fit-source rows",
+            "translation_targets": {"left": "h g", "right": "g h^-1"},
+            "regression": "Affine ridge with unpenalized intercept, fit by source labels",
+            "prediction_error": "Frobenius prediction error divided by Frobenius target norm",
+            "original_scale_error": "Held-out relative error after undoing whitening in the retained PCs",
+            "relation_error": "RMS Frobenius defect of affine actions divided by square root of retained rank",
+        }
     (run_dir / "analysis_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(f"Analyzed {len(steps)} checkpoints in {run_dir}")
 
@@ -457,13 +638,20 @@ def analyze_run(args):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
-    parser.add_argument("--features", nargs="+", choices=FEATURES, default=list(FEATURES))
+    parser.add_argument("--features", nargs="+", choices=FEATURES, help="Features to analyze (default: all available)")
     parser.add_argument("--energy", type=float, default=0.99, help="Target fraction of centered SVD energy")
     parser.add_argument("--rank-cap", type=int, help="Maximum SVD rank (default: half the group order)")
     parser.add_argument("--character-threshold", type=float, default=0.05, help="Minimum coefficient relative to the largest")
     parser.add_argument("--logit-batch-size", type=int, default=512)
     parser.add_argument("--latest", action="store_true", help="Analyze the last checkpoint only")
     parser.add_argument("--skip-logits", action="store_true", help="Skip the logit reconstruction diagnostic")
+    parser.add_argument("--translation-probe", action="store_true", help="Fit and test pre-correction translation actions")
+    parser.add_argument("--probe-rank-cap", type=int, default=32, help="Maximum rank for the translation probe")
+    parser.add_argument("--probe-fixed-rank", action="store_true", help="Use the probe rank cap instead of the SVD energy target")
+    parser.add_argument("--probe-ridge", type=float, default=1e-6, help="Ridge penalty in whitened probe coordinates")
+    parser.add_argument("--probe-seed", type=int, default=11011, help="Seed for the source split, shuffle, and relation sample")
+    parser.add_argument("--probe-relation-samples", type=int, default=1024, help="Maximum ordered pairs in relation estimates")
+    parser.add_argument("--probe-stride", type=int, default=1, help="Probe every Kth checkpoint and the final checkpoint")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
     if not 0 < args.energy <= 1:
@@ -474,6 +662,10 @@ def parse_args():
         parser.error("--character-threshold must be in [0, 1]")
     if args.logit_batch_size < 1:
         parser.error("--logit-batch-size must be positive")
+    if min(args.probe_rank_cap, args.probe_stride, args.probe_relation_samples) < 1:
+        parser.error("Probe rank cap, stride, and relation sample count must be positive")
+    if not np.isfinite(args.probe_ridge) or args.probe_ridge < 0 or args.probe_seed < 0:
+        parser.error("Probe ridge must be a finite nonnegative number and the seed must be nonnegative")
     return args
 
 
