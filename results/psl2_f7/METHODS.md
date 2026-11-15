@@ -72,11 +72,7 @@ $$
 Norms below average uniformly over all ordered input pairs and aligned candidate elements. Orthogonality gives
 
 $$
-\frac{\|F-S\|^2}{\|F\|^2}
-=
-\frac{\|F-C\|^2}{\|F\|^2}
-+
-\frac{\|C-S\|^2}{\|F\|^2}.
+\frac{\|F-S\|^2}{\|F\|^2}=\frac{\|F-C\|^2}{\|F\|^2}+\frac{\|C-S\|^2}{\|F\|^2}.
 $$
 
 The two terms separate failure to be a class function from variation of character coefficients between input pairs. These diagnostics use the full table retrospectively; their values are not independent held-out predictive scores.
