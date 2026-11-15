@@ -7,7 +7,7 @@ This reading copy restates the supplied METHODS.md with renderer-compatible math
 The group is
 
 $$
-G=\operatorname{SL}_2(\mathbb F_7)/\{I,-I\},\qquad |G|=168.
+G=\mathrm{SL}_2(\mathbb{F}_7)/\{I,-I\},\qquad |G|=168.
 $$
 
 The code checks every associativity triple and verifies multiplication independently through the faithful action on the eight points of the projective line. Elements are randomly labeled with label seed 2. Split seed 1 divides all 28,224 ordered pairs into 11,290 training, 2,822 validation, and 14,112 reserved test pairs. All generic experiments use this fixed split.
@@ -15,7 +15,7 @@ The code checks every associativity triple and verifies multiplication independe
 Using row vectors, the model produces a row of 168 candidate scores:
 
 $$
-L(g,h)=\operatorname{ReLU}\bigl(E_L[g]W_L+E_R[h]W_R\bigr)U.
+L(g,h)=\mathrm{ReLU}\bigl(E_L[g]W_L+E_R[h]W_R\bigr)U.
 $$
 
 The parameter shapes are

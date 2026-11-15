@@ -9,7 +9,7 @@ The other central finding is that successful multiplication prediction does not 
 The group is
 
 $$
-G=\operatorname{PSL}_2(\mathbb F_7),\qquad |G|=168.
+G=\mathrm{PSL}_2(\mathbb{F}_7),\qquad |G|=168.
 $$
 
 Every example supplies two randomly labeled group elements and asks for their product. The model receives token labels rather than the entries of their defining matrices. Of the 28,224 ordered pairs, 11,290 are used for training, 2,822 for validation, and 14,112 are reserved for testing. All reported generic experiments share these labels and this split.
@@ -17,10 +17,10 @@ Every example supplies two randomly labeled group elements and asks for their pr
 The network has separate learned embedding tables for the two operand positions. With row-vector conventions, its candidate scores are
 
 $$
-L(g,h)=\operatorname{ReLU}\bigl(E_L[g]W_L+E_R[h]W_R\bigr)U.
+L(g,h)=\mathrm{ReLU}\bigl(E_L[g]W_L+E_R[h]W_R\bigr)U.
 $$
 
-The embedding dimension is denoted by \(d\), and the number of hidden ReLU units by \(m\). Each output has 168 entries, one score (a logit) per possible answer. Softmax over those entries turns scores into probabilities, and cross-entropy penalizes low probability for the true product. Full-batch AdamW updates all parameters from all training pairs at each step. A complete dimension and measurement specification is in [METHODS.md](METHODS.md).
+The embedding dimension and number of hidden ReLU units specify the model size. Each output has 168 entries, one score (a logit) per possible answer. Softmax over those entries turns scores into probabilities, and cross-entropy penalizes low probability for the true product. Full-batch AdamW updates all parameters from all training pairs at each step. A complete dimension and measurement specification is in [METHODS.md](METHODS.md).
 
 ## What happened during training
 
@@ -51,7 +51,13 @@ $$
 z=ghx^{-1}.
 $$
 
-The correct candidate \(x=gh\) corresponds to \(z=e\), the identity. After subtracting each input pair's mean score, call the aligned function \(F(g,h;z)\).
+The correct candidate is the true product and corresponds to the identity in the aligned coordinate. For each input pair, subtract its mean output score to obtain the centered aligned function.
+
+Write this function as
+
+$$
+F(g,h;z).
+$$
 
 There are two distinct questions. First, is this a class function in the aligned variable, so that it is a linear combination of irreducible characters for each input pair? Second, can the same coefficients work for every input pair? Write the per-input class-function projection and its shared-coefficient average as
 
@@ -60,7 +66,7 @@ C(g,h;z)=\sum_\rho a_\rho(g,h)\chi_\rho(z),\qquad
 S(z)=\sum_\rho\mu_\rho\chi_\rho(z).
 $$
 
-Here \(a_\rho(g,h)\) is the inner product of the aligned score function with a known irreducible character, and \(\mu_\rho\) is its average over all ordered input pairs. Orthogonal projection separates the two errors:
+Here the per-input character coefficient is the inner product of the aligned score function with a known irreducible character. The shared coefficient is its average over all ordered input pairs. Orthogonal projection separates the two errors:
 
 $$
 \|F-S\|^2=\|F-C\|^2+\|C-S\|^2.
