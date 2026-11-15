@@ -1,0 +1,164 @@
+{
+  "checkpoint": "expanded_m128_d64_continue_100k_seed17.pt",
+  "checkpoint_sha256": "2d713453b5fac1bfa9e8d640cb6da07438d9b2de995e62fd6287e780d0e80280",
+  "step": 1120000,
+  "m": 128,
+  "d": 64,
+  "device": "cpu",
+  "dtype": "float64",
+  "test_accuracy_evaluated": false,
+  "character_basis_reconstructed_and_verified": true,
+  "synthetic_checks": {
+    "shared_function_check": true,
+    "varying_coefficient_check": true,
+    "non_class_function_check": true,
+    "output_constant_invariance_check": true
+  },
+  "non_class_relative_rms": 0.851355444877752,
+  "input_dependent_relative_rms": 0.05371143114294269,
+  "shared_residual_relative_rms": 0.8530480709540467,
+  "centered_logit_rms": 6.713853466411542,
+  "class_projection_energy_fraction": 0.27519390647700503,
+  "shared_projection_energy_fraction": 0.2723089886415799,
+  "mean_coefficients_real": [
+    -7.832347422212011e-16,
+    1.7581287886180786e-06,
+    1.7581287916061945e-06,
+    0.4654789314015238,
+    3.472446198224911,
+    6.149805625075522e-06
+  ],
+  "mean_coefficients_imaginary": [
+    -8.471283900745513e-20,
+    1.3590794501696216e-06,
+    -1.3590794493395964e-06,
+    -1.1184785226835045e-15,
+    3.0919002157986435e-16,
+    2.1593578984211315e-16
+  ],
+  "coefficient_complex_std": [
+    2.9549548820825844e-15,
+    0.09580807878751534,
+    0.0958080787875155,
+    0.18935421739924965,
+    0.2544932374125744,
+    0.10516585828621015
+  ],
+  "coefficient_relative_std": [
+    null,
+    43114.32437674874,
+    43114.32434073004,
+    0.40679438880105195,
+    0.07328932484041639,
+    17100.680037333485
+  ],
+  "pythagorean_absolute_error": 9.237055564881302e-14,
+  "train": {
+    "correct": 11290,
+    "n": 11290,
+    "accuracy": 1.0,
+    "cross_entropy": 5.298387142912927e-06,
+    "mean_rank": 1.0
+  },
+  "validation": {
+    "correct": 2822,
+    "n": 2822,
+    "accuracy": 1.0,
+    "cross_entropy": 0.00021258407954032063,
+    "mean_rank": 1.0
+  },
+  "representation_diagnostics": {
+    "step": 1120000,
+    "device": "cpu",
+    "dtype": "float64",
+    "test_evaluated": false,
+    "coefficient_space_dimensions": [
+      18,
+      36,
+      49,
+      64
+    ],
+    "splits": {
+      "train": {
+        "original": {
+          "correct": 11290,
+          "n": 11290,
+          "accuracy": 1.0,
+          "cross_entropy": 5.298387142912927e-06,
+          "mean_rank": 1.0
+        },
+        "residual": {
+          "correct": 11290,
+          "n": 11290,
+          "accuracy": 1.0,
+          "cross_entropy": 0.00013912284160464393,
+          "mean_rank": 1.0
+        },
+        "additive_hidden_variance_explained": 0.8111300097521664,
+        "original_prediction_support_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "residual_prediction_support_fractions": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "validation": {
+        "original": {
+          "correct": 2822,
+          "n": 2822,
+          "accuracy": 1.0,
+          "cross_entropy": 0.00021258407954032063,
+          "mean_rank": 1.0
+        },
+        "residual": {
+          "correct": 2822,
+          "n": 2822,
+          "accuracy": 1.0,
+          "cross_entropy": 0.00037661096115817257,
+          "mean_rank": 1.0
+        },
+        "additive_hidden_variance_explained": 0.7991919037382336,
+        "original_prediction_support_fractions": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "residual_prediction_support_fractions": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "energy_fractions": {
+      "left": [
+        6.349216271845448e-05,
+        0.05024487950608253,
+        0.9494510559201921,
+        0.00024057241100693493
+      ],
+      "right": [
+        1.875607648875521e-05,
+        0.05112816858480162,
+        0.9487832652763688,
+        6.981006234071147e-05
+      ],
+      "output": [
+        0.004562577063524354,
+        0.17123521552609955,
+        0.8075370691066188,
+        0.016665138303757595
+      ]
+    },
+    "centered_feature_squared_norms": {
+      "left": 219287.23516040447,
+      "right": 219093.02029087278,
+      "output": 2419.2874324693194
+    },
+    "diagnostic_seconds": 0.06988495899713598
+  }
+}
