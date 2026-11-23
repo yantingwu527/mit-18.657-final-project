@@ -1,5 +1,7 @@
 # Recorded results
 
+[Seed sweep and recovered representations](#seed-sweep-and-recovered-representations)
+
 The full numeric histories are under `logs/`; configurations and their parent relationships are in `configs/experiments.json`. Unless explicitly stated, scores below refer to the 2,822-pair validation split. These are observations from the recorded seeds and split, not averages over independent repetitions.
 
 ## Generic ReLU experiments
@@ -69,16 +71,16 @@ All runs used the same labeled multiplication table and the same 2,822-pair vali
 
 ### Recovered multiplicities
 
-Write $V_6$ and $V_7$ for the six- and seven-dimensional irreps. We center each feature matrix over the group labels and retain principal directions accounting for 99% of its squared singular-value energy. We average the resulting projector over the corresponding translation action for an input and over both actions for the output, then keep eigenspaces with eigenvalues at least one half. Character inner products give the multiplicities of the recovered subspaces. The effective inputs are the embeddings after their respective linear maps into the hidden layer. Output counts are the same under either regular action.
+We center each feature matrix over the group labels and retain principal directions accounting for 99% of its squared singular-value energy. We average the resulting projector over the corresponding translation action for an input and over both actions for the output, then keep eigenspaces with eigenvalues at least one half. Character inner products give the multiplicities of the recovered subspaces. The effective inputs are the embeddings after their respective linear maps into the hidden layer. Output counts are the same under either regular action.
 
 | Base seed | Expansion seed | Effective left input | Effective right input | Output |
 | ---: | ---: | --- | --- | --- |
-| 0 | 17 | $2V_7$ | $2V_7$ | $7V_7$ |
-| 0 | 18 | $V_6\oplus 2V_7$ | $2V_7$ | $7V_7$ |
-| 0 | 19 | $V_7$ | $V_7$ | $7V_7$ |
-| 1 | 17 | $V_6$ | $V_6$ | $6V_6$ |
+| 0 | 17 | two seven-dimensional copies | two seven-dimensional copies | seven seven-dimensional copies |
+| 0 | 18 | one six-dimensional and two seven-dimensional copies | two seven-dimensional copies | seven seven-dimensional copies |
+| 0 | 19 | one seven-dimensional copy | one seven-dimensional copy | seven seven-dimensional copies |
+| 1 | 17 | one six-dimensional copy | one six-dimensional copy | six six-dimensional copies |
 
-These are the final expanded checkpoints. The two raw embeddings each recover $V_6\oplus 2V_7$ for seed pairs 0/17 and 0/18, while seed pair 0/19 recovers $V_7$ on the left and $2V_7$ on the right. Both raw embeddings for seed pair 1/17 recover $V_6\oplus V_7$. Raising the energy cutoff to 99.9% adds six copies of $V_6$ in the output for seed pairs 0/17 and 0/18. The final effective input and output counts for seed pair 1/17 agree at both cutoffs.
+These are the final expanded checkpoints. The two raw embeddings each recover one six-dimensional and two seven-dimensional copies for seed pairs 0/17 and 0/18, while seed pair 0/19 recovers one seven-dimensional copy on the left and two on the right. Both raw embeddings for seed pair 1/17 recover one copy of each irrep. Raising the energy cutoff to 99.9% adds six copies of the six-dimensional irrep in the output for seed pairs 0/17 and 0/18. The final effective input and output counts for seed pair 1/17 agree at both cutoffs.
 
 ### Projection ablations
 
@@ -86,12 +88,12 @@ We apply the irrep’s orthogonal matrix-coefficient projector to each effective
 
 | Base seed | Expansion seed | Projected irrep | Keeping only this irrep | Removing this irrep |
 | ---: | ---: | --- | ---: | ---: |
-| 0 | 17 | $V_7$ | 2,822 | 74 |
-| 0 | 18 | $V_7$ | 2,822 | 146 |
-| 0 | 19 | $V_7$ | 2,822 | 14 |
-| 1 | 17 | $V_6$ | 2,822 | 14 |
+| 0 | 17 | seven-dimensional | 2,822 | 74 |
+| 0 | 18 | seven-dimensional | 2,822 | 146 |
+| 0 | 19 | seven-dimensional | 2,822 | 14 |
+| 1 | 17 | six-dimensional | 2,822 | 14 |
 
-The unexpanded seed-1 checkpoint already recovered one copy of $V_6$ per effective input and six copies in the output. Its unmodified predictions got 2,817 validation pairs correct. Keeping only the $V_6$ coefficient space gave 2,822 correct, and removing it left 19 correct. The seed sweep therefore shows a change in the representation used for prediction when the base initialization changes, even though all four expanded models reach the same validation accuracy. The new runs were scored on validation pairs. The earlier reserved-test results are recorded above.
+The unexpanded seed-1 checkpoint already recovered one copy of the six-dimensional irrep per effective input and six copies in the output. Its unmodified predictions got 2,817 validation pairs correct. Keeping only the six-dimensional coefficient space gave 2,822 correct, and removing it left 19 correct. The seed sweep therefore shows a change in the representation used for prediction when the base initialization changes, even though all four expanded models reach the same validation accuracy. The new runs were scored on validation pairs. The earlier reserved-test results are recorded above.
 
 ### Data and reproducibility
 
