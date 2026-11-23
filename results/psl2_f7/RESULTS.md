@@ -43,3 +43,56 @@ The separately named `goal_matrix7_20k_seed0` experiment learns 7×7 matrices an
 ## Included evidence
 
 Every delivered run has its complete training/validation metric history, final scientific configuration, final model/Adam checkpoint, and recorded summaries. Diagnostic histories and the figures' measurement tables are included where computed. Intermediate checkpoints and large activation arrays are omitted. Figures can be regenerated from their logged numeric measurements; additional intermediate checkpoint analyses require rerunning the corresponding training configuration.
+
+
+## Seed sweep and recovered representations
+
+The generic ReLU model reached perfect validation accuracy using either the six-dimensional or the seven-dimensional irrep of the group. The three expansions of the original base checkpoint relied on the seven-dimensional irrep. The independently initialized model relied on the six-dimensional irrep before and after expansion.
+
+### Training and validation
+
+All runs used the same labeled multiplication table and the same 2,822-pair validation split. Base seed 0 is the original one-million-update checkpoint. Expansion seeds 18 and 19 start from that checkpoint and vary the initialization of the added parameters. Base seed 1 starts from scratch with the same smaller architecture and uses the original expansion seed, 17. Each expansion runs for 20,000 updates followed by a 100,000-update continuation. A second from-scratch seed was canceled before training.
+
+| Base seed | Expansion seed | Total updates | Validation correct | Accuracy |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | — | 1,000,000 | 1,977 | 70.06% |
+| 0 | 17 | 1,020,000 | 2,821 | 99.96% |
+| 0 | 17 | 1,120,000 | 2,822 | 100% |
+| 0 | 18 | 1,020,000 | 2,821 | 99.96% |
+| 0 | 18 | 1,120,000 | 2,822 | 100% |
+| 0 | 19 | 1,020,000 | 2,821 | 99.96% |
+| 0 | 19 | 1,120,000 | 2,822 | 100% |
+| 1 | — | 100,000 | 2,770 | 98.16% |
+| 1 | — | 1,000,000 | 2,817 | 99.82% |
+| 1 | 17 | 1,020,000 | 2,822 | 100% |
+| 1 | 17 | 1,120,000 | 2,822 | 100% |
+
+### Recovered multiplicities
+
+Write $V_6$ and $V_7$ for the six- and seven-dimensional irreps. We center each feature matrix over the group labels and retain principal directions accounting for 99% of its squared singular-value energy. We average the resulting projector over the corresponding translation action for an input and over both actions for the output, then keep eigenspaces with eigenvalues at least one half. Character inner products give the multiplicities of the recovered subspaces. The effective inputs are the embeddings after their respective linear maps into the hidden layer. Output counts are the same under either regular action.
+
+| Base seed | Expansion seed | Effective left input | Effective right input | Output |
+| ---: | ---: | --- | --- | --- |
+| 0 | 17 | $2V_7$ | $2V_7$ | $7V_7$ |
+| 0 | 18 | $V_6\oplus 2V_7$ | $2V_7$ | $7V_7$ |
+| 0 | 19 | $V_7$ | $V_7$ | $7V_7$ |
+| 1 | 17 | $V_6$ | $V_6$ | $6V_6$ |
+
+These are the final expanded checkpoints. The two raw embeddings each recover $V_6\oplus 2V_7$ for seed pairs 0/17 and 0/18, while seed pair 0/19 recovers $V_7$ on the left and $2V_7$ on the right. Both raw embeddings for seed pair 1/17 recover $V_6\oplus V_7$. Raising the energy cutoff to 99.9% adds six copies of $V_6$ in the output for seed pairs 0/17 and 0/18. The final effective input and output counts for seed pair 1/17 agree at both cutoffs.
+
+### Projection ablations
+
+We apply the irrep’s orthogonal matrix-coefficient projector to each effective input and the output before scoring. Keeping only the indicated irrep preserves all 2,822 correct validation predictions for each final checkpoint. Removing it gives the following counts.
+
+| Base seed | Expansion seed | Projected irrep | Keeping only this irrep | Removing this irrep |
+| ---: | ---: | --- | ---: | ---: |
+| 0 | 17 | $V_7$ | 2,822 | 74 |
+| 0 | 18 | $V_7$ | 2,822 | 146 |
+| 0 | 19 | $V_7$ | 2,822 | 14 |
+| 1 | 17 | $V_6$ | 2,822 | 14 |
+
+The unexpanded seed-1 checkpoint already recovered one copy of $V_6$ per effective input and six copies in the output. Its unmodified predictions got 2,817 validation pairs correct. Keeping only the $V_6$ coefficient space gave 2,822 correct, and removing it left 19 correct. The seed sweep therefore shows a change in the representation used for prediction when the base initialization changes, even though all four expanded models reach the same validation accuracy. The new runs were scored on validation pairs. The earlier reserved-test results are recorded above.
+
+### Data and reproducibility
+
+The release archive contains all 1,375 saved checkpoint files, full training and validation histories, configurations, figures, analysis code, and a checksum manifest. Inside the archive, `psl2-f7-seed-sweep/representation_summary.json` records the checkpoint-level multiplicities at both cutoffs, validation scores, and ablations for both irreps. [Seed sweep release](https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23) · [Download full results archive](https://github.com/yantingwu527/mit-18.657-final-project/releases/download/psl2-f7-seed-sweep-2026-11-23/psl2-f7-seed-sweep-results.tar.gz)
