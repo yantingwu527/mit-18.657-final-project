@@ -23,10 +23,81 @@ class Reference:
     projectors: np.ndarray
     characters: np.ndarray | None
     frequencies: np.ndarray | None
+    logit_names: list[str] | None = None
+    logit_dimensions: np.ndarray | None = None
 
 
-def build_reference(group, label_to_canonical, differences):
+def psl2_reference(table, differences):
+    """PSL2(F7) characters, with its conjugate 3d types merged for real features.
+
+    Class values follow Table 1 in Jones and Zvonkin, arXiv:2012.07107,
+    https://www.labri.fr/perso/zvonkin/Research/hurwitz-arXiv.pdf#page=12
+    (the authors' GAP computation agrees with ATLAS L2(7)).
+    The table alone identifies every class except that the names of the two
+    order-seven classes can be interchanged. This swaps 3 and 3bar, leaving the
+    real projector, energies, and reconstructions unchanged.
+    """
+    actions = build_actions(np.asarray(table, dtype=int))
+    size = len(table)
+    if size != 168:
+        raise ValueError("PSL2F7 must have 168 elements")
+    orders = np.zeros(size, dtype=int)
+    power = np.full(size, actions.identity)
+    labels = np.arange(size)
+    for exponent in range(1, 8):
+        power = actions.table[power, labels]
+        orders[(orders == 0) & (power == actions.identity)] = exponent
+    values, counts = np.unique(orders, return_counts=True)
+    if dict(zip(values, counts)) != {1: 1, 2: 21, 3: 56, 4: 42, 7: 48}:
+        raise ValueError("The table does not have the PSL2F7 element orders")
+    representative = np.flatnonzero(orders == 7)[0]
+    seven_a = np.unique(actions.table[actions.table[:, representative], actions.inverse])
+    seven_b = np.setdiff1d(np.flatnonzero(orders == 7), seven_a)
+    if len(seven_a) != 24 or len(seven_b) != 24:
+        raise ValueError("The order-seven classes must each have 24 elements")
+
+    character_values = np.array([
+        [1, 1, 1, 1, 1, 1],
+        [3, -1, 0, 1, (-1 + 1j * np.sqrt(7)) / 2, (-1 - 1j * np.sqrt(7)) / 2],
+        [3, -1, 0, 1, (-1 - 1j * np.sqrt(7)) / 2, (-1 + 1j * np.sqrt(7)) / 2],
+        [6, 2, 0, 0, -1, -1],
+        [7, -1, 1, -1, 0, 0],
+        [8, 0, -1, 0, 1, 1],
+    ], dtype=complex)
+    classes = [np.flatnonzero(orders == order) for order in (1, 2, 3, 4)] + [seven_a, seven_b]
+    membership = np.empty(size, dtype=int)
+    for index, conjugacy_class in enumerate(classes):
+        membership[conjugacy_class] = index
+    characters = character_values[:, membership].T
+    complex_dimensions = np.array([1, 3, 3, 6, 7, 8])
+    np.testing.assert_allclose(characters.conj().T @ characters / size, np.eye(6), atol=1e-12)
+    np.testing.assert_allclose(characters[actions.inverse], characters.conj(), atol=1e-12)
+    complex_projectors = (
+        complex_dimensions[:, None, None] * characters.T[:, differences] / size
+    )
+    projectors = np.stack((
+        complex_projectors[0],
+        complex_projectors[1] + complex_projectors[2],
+        *complex_projectors[3:],
+    )).real
+    np.testing.assert_allclose(projectors.sum(axis=0), np.eye(size), atol=1e-12)
+    return Reference(
+        ["trivial", "3+3bar", "6d", "7d", "8d"],
+        np.array([1, 6, 6, 7, 8]),
+        projectors,
+        characters,
+        None,
+        ["trivial", "3d", "3d_conjugate", "6d", "7d", "8d"],
+        complex_dimensions,
+    )
+
+
+def build_reference(group, label_to_canonical, differences, table=None):
     size = len(label_to_canonical)
+    if group == "PSL2F7":
+        if table is None:
+            raise ValueError("PSL2F7 reference construction requires the multiplication table")
+        return psl2_reference(np.asarray(table), differences)
     if group.startswith("C"):
         frequencies = np.arange(size // 2 + 1)
         dimensions = np.full(len(frequencies), 2)
@@ -91,20 +162,35 @@ def build_actions(table):
     )
 
 
+def normalized_weights(model):
+    if "E" in model:
+        return {
+            SHARED_KEY: model["E"],
+            "hidden.weight": model["W"].T,
+            "unembed.weight": model["U"].T,
+        }
+    if "E_left" in model:
+        return {
+            SEPARATE_KEYS[0]: model["E_left"],
+            SEPARATE_KEYS[1]: model["E_right"],
+            "hidden.weight": model["W"].T,
+            "unembed.weight": model["U"].T,
+        }
+    embedding_keys = (SHARED_KEY,) if SHARED_KEY in model else SEPARATE_KEYS
+    keys = (*embedding_keys, "hidden.weight", "unembed.weight")
+    return {key: model[key] for key in keys}
+
+
 def load_checkpoint(path):
     if path.suffix == ".npz":
         with np.load(path, allow_pickle=False) as checkpoint:
-            embedding_keys = (SHARED_KEY,) if SHARED_KEY in checkpoint else SEPARATE_KEYS
-            keys = (*embedding_keys, "hidden.weight", "unembed.weight")
-            return int(checkpoint["step"].item()), {key: checkpoint[key] for key in keys}
+            return int(checkpoint["step"].item()), normalized_weights(checkpoint)
 
     import torch
 
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
-    model = checkpoint["model"]
-    embedding_keys = (SHARED_KEY,) if SHARED_KEY in model else SEPARATE_KEYS
-    keys = (*embedding_keys, "hidden.weight", "unembed.weight")
-    return int(checkpoint["step"]), {key: model[key].detach().numpy() for key in keys}
+    model = {key: value.detach().numpy() for key, value in checkpoint["model"].items()}
+    return int(checkpoint["step"]), normalized_weights(model)
 
 
 def model_features(weights):
@@ -267,12 +353,16 @@ def extract_feature(feature, actions, shuffle, energy_target, rank_cap, side=Non
 def reference_energy(feature, corrected, reference, side_basis=None):
     """Compare the extracted subspace to the known isotypic blocks."""
     norm_squared = np.linalg.norm(feature) ** 2
+    centered = feature - feature.mean(axis=0, keepdims=True)
+    centered_norm_squared = np.linalg.norm(centered) ** 2
     for name, dimension, projector in zip(reference.names, reference.dimensions, reference.projectors):
         energy = np.linalg.norm(projector @ feature) ** 2 / norm_squared if norm_squared else 0.0
         # For cyclic groups each nonreal character and its conjugate form one
-        # two-dimensional real block. For S5 this is the irrep dimension itself.
+        # two-dimensional real block. PSL2F7's 3+3bar pair is similarly one
+        # real 6d irrep with coefficient-space rank 18, hence multiplicity 3.
+        # For S5 this is the ordinary irrep dimension itself.
         multiplicity = np.linalg.norm(projector @ corrected) ** 2 / dimension
-        yield {
+        result = {
             "irrep": name,
             "dimension": int(dimension),
             "energy": float(energy),
@@ -282,6 +372,12 @@ def reference_energy(feature, corrected, reference, side_basis=None):
                 if side_basis is not None else None
             ),
         }
+        if reference.logit_names is not None:
+            result["centered_energy"] = (
+                float(np.linalg.norm(projector @ centered) ** 2 / centered_norm_squared)
+                if centered_norm_squared else 0.0
+            )
+        yield result
 
 
 @dataclass
@@ -429,13 +525,15 @@ def select_characters(coefficient, minimum_fraction):
     return (amplitude > 0) & (amplitude >= minimum_fraction * amplitude.max())
 
 
-def relative_reconstruction_error(coefficients, energies, mean, dimensions):
+def relative_reconstruction_error(coefficients, energies, mean, dimensions, coefficient_weights=None):
     # Characters are orthonormal in the normalized inner product. For cyclic
     # groups the omitted conjugate frequency has the same squared contribution.
     target_energy = energies.sum()
     if not target_energy:
         return 0.0
-    weights = dimensions if np.iscomplexobj(mean) else np.ones_like(dimensions)
+    weights = coefficient_weights
+    if weights is None:
+        weights = dimensions if np.iscomplexobj(mean) else np.ones_like(dimensions)
     shared_energy = np.sum(weights * np.abs(mean) ** 2)
     cross = np.real(coefficients.sum(axis=0) @ (weights * mean.conj()))
     error = target_energy - 2 * cross + len(coefficients) * shared_energy
@@ -445,7 +543,7 @@ def relative_reconstruction_error(coefficients, energies, mean, dimensions):
 def predicted_scores(coefficient, reference, size):
     if reference.frequencies is not None:
         return np.fft.irfft(coefficient * size, n=size)
-    return reference.characters @ coefficient
+    return np.real_if_close(reference.characters @ coefficient, tol=1000)
 
 
 def logit_characters(features, actions, label_to_canonical, train_mask, reference, batch_size, min_fraction):
@@ -460,7 +558,11 @@ def logit_characters(features, actions, label_to_canonical, train_mask, referenc
     aligned_logits = np.empty((pair_count, size))
     energies = np.empty(pair_count)
     is_cyclic = reference.frequencies is not None
-    coefficients = np.empty((pair_count, len(reference.names)), dtype=np.complex128 if is_cyclic else float)
+    names = reference.logit_names or reference.names
+    dimensions = reference.logit_dimensions if reference.logit_dimensions is not None else reference.dimensions
+    weights = dimensions if is_cyclic else np.ones(len(names))
+    is_complex = is_cyclic or np.iscomplexobj(reference.characters)
+    coefficients = np.empty((pair_count, len(names)), dtype=np.complex128 if is_complex else float)
 
     for first in range(0, pair_count, batch_size):
         end = min(first + batch_size, pair_count)
@@ -476,18 +578,18 @@ def logit_characters(features, actions, label_to_canonical, train_mask, referenc
         if is_cyclic:
             coefficients[first:end] = np.fft.rfft(aligned[:, canonical_to_label], axis=1) / size
         else:
-            coefficients[first:end] = (aligned @ reference.characters) / size
+            coefficients[first:end] = (aligned @ reference.characters.conj()) / size
 
     means = coefficients.mean(axis=0)
     variances = (np.abs(coefficients - means) ** 2).mean(axis=0)
     selected = select_characters(means, min_fraction)
     means_selected = np.where(selected, means, 0)
-    residual = relative_reconstruction_error(coefficients, energies, means_selected, reference.dimensions)
+    residual = relative_reconstruction_error(coefficients, energies, means_selected, dimensions, weights)
     training_coefficients = coefficients[train_mask]
     train_means = training_coefficients.mean(axis=0)
     train_means = np.where(select_characters(train_means, min_fraction), train_means, 0)
     heldout_residual = relative_reconstruction_error(
-        coefficients[~train_mask], energies[~train_mask], train_means, reference.dimensions
+        coefficients[~train_mask], energies[~train_mask], train_means, dimensions, weights
     )
     all_scores = predicted_scores(means_selected, reference, size)
     if is_cyclic:
@@ -497,7 +599,7 @@ def logit_characters(features, actions, label_to_canonical, train_mask, referenc
     centered_residual = aligned_logits - all_scores
     centered_mae = np.mean(np.abs(centered_residual))
     centered_mse = np.mean(centered_residual**2)
-    for name, dimension, mean, var, keep in zip(reference.names, reference.dimensions, means, variances, selected):
+    for name, dimension, mean, var, keep in zip(names, dimensions, means, variances, selected):
         yield {
             "irrep": name,
             "dimension": int(dimension),
@@ -528,7 +630,7 @@ def analyze_run(args):
     actions = build_actions(np.array(metadata["table"]))
     size = len(actions.table)
     label_to_canonical = np.array(metadata["label_to_canonical"])
-    reference = build_reference(group, label_to_canonical, actions.right_orbits)
+    reference = build_reference(group, label_to_canonical, actions.right_orbits, actions.table)
     rank_cap = min(args.rank_cap or size // 2, size - 2)
     shuffle = np.random.default_rng(0).permutation(size)
     train_mask = np.zeros(size * size, dtype=bool)

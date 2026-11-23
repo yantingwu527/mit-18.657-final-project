@@ -4,6 +4,57 @@ A small ReLU MLP learns group composition from a fixed subset of the multiplicat
 table. We track held-out accuracy and compare known representation features with
 representations recovered from the network's weights.
 
+## PSL2(F7) with a shared embedding
+
+The [shared-embedding experiment](results/psl2_f7_shared/README.md) follows the
+[group's separate-embedding experiment](results/psl2_f7/RESULTS.md): train a
+`d=32, m=64` model for 1,000,000 updates, then expand its learned weights and
+Adam state to `d=64, m=128` for another 120,000 updates. A single learned table
+`E` serves both inputs; their linear maps remain independent. The two stages
+have 20,224 and 48,640 trainable parameters.
+
+The completed shared route reached 100% validation accuracy after expansion.
+Its validation-selected checkpoint scored 14,112/14,112 on the reserved test
+set. The small model finished at 44.05% validation accuracy. See the
+[experiment report](results/psl2_f7_shared/README.md) for the
+training comparison and representation diagnostics.
+
+The multiplication table, random labels, and ordered train/validation/test
+indices match the supplied archive exactly. There are 11,290 training, 2,822
+validation, and 14,112 reserved test pairs. Seed 0 initializes the small model;
+seed 17 initializes the added parameters. Training uses the reference full-batch
+AdamW settings, float32 on MPS, with an equivalent embedding gather implementation.
+Each local route stores source snapshots, environment information, resumable
+checkpoints, and complete metrics under the ignored `runs/` directory.
+
+```sh
+python train_psl2.py --output runs/psl2_f7_shared/seed0 --device mps
+# Repeat the same command with --resume after an interruption.
+
+# After both stages complete, freeze the validation-selected checkpoint and test it.
+python evaluate_psl2_shared.py --select-expanded-best runs/psl2_f7_shared/seed0 \
+    --include-test
+
+for stage in small expanded; do
+    python prepare_psl2_analysis.py "runs/psl2_f7_shared/seed0/$stage"
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analyze.py \
+        "runs/psl2_f7_shared/seed0/$stage" --translation-probe --probe-rank-cap 49
+done
+
+# Extract the archived reference to regenerate the comparison figures.
+python -m zipfile -e results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip \
+    runs/psl2_f7_reference
+python report_psl2_shared.py --run-root runs/psl2_f7_shared/seed0 \
+    --output results/psl2_f7_shared
+```
+
+`evaluate_psl2_shared.py` independently evaluates a specified checkpoint using
+direct concatenation and CPU float64. `--include-test` evaluates the reserved
+test split after checkpoint selection. Representation analysis uses the known
+table retrospectively; its logit reconstruction error is distinct from product
+prediction accuracy. Small-to-large expansion retains training history, and
+these single-seed observations do not establish an average advantage of sharing.
+
 ## Baselines
 
 | Stage | Group | Ordered pairs | Train / held out | Full-batch updates |

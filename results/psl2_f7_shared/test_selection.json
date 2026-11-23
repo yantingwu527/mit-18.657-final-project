@@ -1,0 +1,10 @@
+{
+  "rule": "Highest validation accuracy, then lowest validation loss over the completed expanded stage",
+  "step": 1087000,
+  "checkpoint_sha256": "5249c82694263b9b671a8c33dde762f5da84e1cd0733f10558ea213311f45672",
+  "validation_at_selection": {
+    "loss": 1.677019099588506e-05,
+    "accuracy": 1.0
+  },
+  "test_used_for_selection": false
+}
