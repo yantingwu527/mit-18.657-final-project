@@ -1,0 +1,10 @@
+{
+  "rule": "Highest validation accuracy, then lowest validation cross entropy over the completed run",
+  "step": 199700,
+  "checkpoint_sha256": "0c5f722c8eeeb3dc8dc72852e3c05be8896555c2e109f58840b58813229933f6",
+  "validation_at_selection": {
+    "loss": 5.848037289979402e-06,
+    "accuracy": 1.0
+  },
+  "test_used_for_selection": false
+}

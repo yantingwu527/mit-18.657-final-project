@@ -4,6 +4,51 @@ A small ReLU MLP learns group composition from a fixed subset of the multiplicat
 table. We track held-out accuracy and compare known representation features with
 representations recovered from the network's weights.
 
+## Report reconciliation and Borel subgroup experiments
+
+The [November 24 report audit](reports/report_reconciliation_2026-11-24.md)
+maps the supplied draft's tables and figures to repository evidence. D59 source
+experiments and the alternate S5 shared run remain unresolved, and the identities
+of Table 2's shared multi-seed routes lack matching source evidence. The audit's
+all-match condition is unmet, so no old
+experiment data was removed.
+
+The [Borel subgroup experiments](results/borel3/README.md) use
+the determinant-one upper triangular subgroup of PSL3(F3), of order 108.
+The group table is independently checked through its faithful action on 13
+projective points. A character table is recovered from central convolution and
+certified by exact integer orthogonality and projector identities.
+
+The main plan uses initialization seeds 0 and 1, each with shared and separate
+embeddings at `d=256, m=128` for 250,000 full-batch AdamW updates. All four runs
+use label seed 2 and split seed 1, with 4,666 training, 1,166 validation, and 5,832
+reserved test pairs. The report's class/nonclass denominators and signed
+training-RMS-normalized character cutoff are implemented in `borel3_metrics.py`.
+They differ from the older analyzer's relative-to-maximum coefficient threshold.
+
+All four fixed-width baselines reached 100% validation accuracy, and their
+validation-selected checkpoints each scored 5,832/5,832 on the reserved test
+split. No small-to-expanded supplement was needed for these runs.
+
+```sh
+for seed in 0 1; do
+    for mode in shared separate; do
+        run="runs/borel3/${mode}_seed${seed}"
+        python train_borel3.py --output "$run" --embedding "$mode" --seed "$seed" --device mps
+        OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analyze_borel3.py "$run"
+        python evaluate_borel3.py "$run" --fixed-final
+        python evaluate_borel3.py "$run" --include-test
+    done
+done
+python export_borel3.py --run-root runs/borel3 --output results/borel3
+python report_borel3.py --run-root runs/borel3 --output results/borel3
+```
+
+Raw logs and resumable Adam checkpoints remain under ignored `runs/`. The compact
+results retain final and validation-selected model weights, the group and split
+metadata, report tables, figure measurements, and independent CPU float64 scores.
+The character table only names the spaces after blind projector correction.
+
 ## PSL2(F7) with a shared embedding
 
 The [shared-embedding experiment](results/psl2_f7_shared/README.md) follows the

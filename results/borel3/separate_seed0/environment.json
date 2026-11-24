@@ -1,0 +1,9 @@
+{
+  "python": "3.14.6",
+  "torch": "2.14.1",
+  "numpy": "2.4.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "device": "mps",
+  "dataset_sha256": "f5281b9d0813a429605e4b96a940cd437fb3200abcac98d41b631b39b2a6b9f6",
+  "parameter_count": 134656
+}

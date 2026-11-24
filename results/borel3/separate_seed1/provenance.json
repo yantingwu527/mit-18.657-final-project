@@ -1,0 +1,10 @@
+{
+  "dataset_sha256": "f5281b9d0813a429605e4b96a940cd437fb3200abcac98d41b631b39b2a6b9f6",
+  "final_training_step": 250000,
+  "native_checkpoint_sha256": {
+    "checkpoint_0250000.pt": "1b90a98656923cbb6e5387b7961a029d207cc523a735a3f74f136865b854e4f1",
+    "checkpoint_selected.pt": "0c5f722c8eeeb3dc8dc72852e3c05be8896555c2e109f58840b58813229933f6"
+  },
+  "raw_run_location": "runs/borel3/separate_seed1",
+  "export": "Final/validation-selected weights and report diagnostics; raw logs and Adam checkpoints excluded."
+}

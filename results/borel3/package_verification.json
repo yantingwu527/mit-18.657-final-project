@@ -1,0 +1,53 @@
+{
+  "dataset_reconstructed_from_export_matches_sha256": true,
+  "paired_actual_initial_E_W_U_bitwise_equal": true,
+  "four_runs": [
+    {
+      "run": "shared_seed0",
+      "final_step": 250000,
+      "selected_test_step": 245700,
+      "train_correct": 4666,
+      "validation_correct": 1166,
+      "test_correct": 5832,
+      "analysis_checkpoints": 251,
+      "frozen_weight_diagnostics_match": true,
+      "optimizer_steps_correct": true
+    },
+    {
+      "run": "separate_seed0",
+      "final_step": 250000,
+      "selected_test_step": 249400,
+      "train_correct": 4666,
+      "validation_correct": 1166,
+      "test_correct": 5832,
+      "analysis_checkpoints": 251,
+      "frozen_weight_diagnostics_match": true,
+      "optimizer_steps_correct": true
+    },
+    {
+      "run": "shared_seed1",
+      "final_step": 250000,
+      "selected_test_step": 242400,
+      "train_correct": 4666,
+      "validation_correct": 1166,
+      "test_correct": 5832,
+      "analysis_checkpoints": 251,
+      "frozen_weight_diagnostics_match": true,
+      "optimizer_steps_correct": true
+    },
+    {
+      "run": "separate_seed1",
+      "final_step": 250000,
+      "selected_test_step": 199700,
+      "train_correct": 4666,
+      "validation_correct": 1166,
+      "test_correct": 5832,
+      "analysis_checkpoints": 251,
+      "frozen_weight_diagnostics_match": true,
+      "optimizer_steps_correct": true
+    }
+  ],
+  "old_result_directories_unchanged": true,
+  "raw_training_runs_excluded_from_git": true,
+  "small_to_large_supplement_used": false
+}

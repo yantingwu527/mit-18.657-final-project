@@ -1,0 +1,295 @@
+{
+  "run": "separate_seed1",
+  "elapsed_seconds": 5.299523958005011,
+  "config_and_preexisting_checkpoint_hashes_unchanged": true,
+  "checkpoints_at_1000_step_intervals": 251,
+  "final_validation": {
+    "correct": 1166,
+    "count": 1166,
+    "accuracy": 1.0,
+    "loss": 5.8734291041080815e-06
+  },
+  "selected_test": {
+    "correct": 5832,
+    "count": 5832,
+    "accuracy": 1.0,
+    "loss": 6.039616883103813e-06
+  },
+  "selected_step": 199700,
+  "test_deferred_below_95_validation": false,
+  "nonclass_error": 0.6364202049860936,
+  "class_error": 0.11217537518057508,
+  "key_irreps": [
+    "1d_1",
+    "1d_2",
+    "2d_1",
+    "2d_3",
+    "6d_1"
+  ],
+  "feature_cutoffs": [
+    {
+      "feature": "effective_left",
+      "mode": "left",
+      "rank_before": 12,
+      "rank_after": 12,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.31038842567800956,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "effective_left",
+      "mode": "right",
+      "rank_before": 12,
+      "rank_after": 4,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.324622107418464,
+      "faithful": false,
+      "kernel_size": 9
+    },
+    {
+      "feature": "effective_left",
+      "mode": "both",
+      "rank_before": 12,
+      "rank_after": 6,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.324622107418464,
+      "faithful": false,
+      "kernel_size": 9
+    },
+    {
+      "feature": "effective_right",
+      "mode": "left",
+      "rank_before": 12,
+      "rank_after": 4,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.324622107418464,
+      "faithful": false,
+      "kernel_size": 9
+    },
+    {
+      "feature": "effective_right",
+      "mode": "right",
+      "rank_before": 12,
+      "rank_after": 12,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.31038842567800956,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "effective_right",
+      "mode": "both",
+      "rank_before": 12,
+      "rank_after": 6,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.324622107418464,
+      "faithful": false,
+      "kernel_size": 9
+    },
+    {
+      "feature": "unembed",
+      "mode": "left",
+      "rank_before": 46,
+      "rank_after": 46,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.31038842567800956,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "unembed",
+      "mode": "right",
+      "rank_before": 46,
+      "rank_after": 46,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.31038842567800956,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "unembed",
+      "mode": "both",
+      "rank_before": 46,
+      "rank_after": 46,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": true,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.31038842567800956,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "embed_left",
+      "mode": "left",
+      "rank_before": 13,
+      "rank_after": 13,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "embed_left",
+      "mode": "right",
+      "rank_before": 13,
+      "rank_after": 9,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": false,
+      "kernel_size": 3
+    },
+    {
+      "feature": "embed_left",
+      "mode": "both",
+      "rank_before": 13,
+      "rank_after": 11,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": false,
+      "kernel_size": 3
+    },
+    {
+      "feature": "embed_right",
+      "mode": "left",
+      "rank_before": 13,
+      "rank_after": 7,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": false,
+      "kernel_size": 3
+    },
+    {
+      "feature": "embed_right",
+      "mode": "right",
+      "rank_before": 13,
+      "rank_after": 13,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3",
+        "6d_1"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.009122038927085513,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": true,
+      "kernel_size": 1
+    },
+    {
+      "feature": "embed_right",
+      "mode": "both",
+      "rank_before": 13,
+      "rank_after": 11,
+      "constituents": [
+        "1d_1",
+        "1d_2",
+        "1d_3",
+        "2d_1",
+        "2d_3"
+      ],
+      "cutoff_exists": false,
+      "cutoff_lower": 0.3221620132544082,
+      "cutoff_upper": 0.001146405973093737,
+      "faithful": false,
+      "kernel_size": 3
+    }
+  ]
+}

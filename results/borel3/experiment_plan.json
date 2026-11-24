@@ -1,0 +1,42 @@
+{
+  "group": "Borel subgroup of PSL3(F3)",
+  "group_order": 108,
+  "initialization_seeds": [
+    0,
+    1
+  ],
+  "architectures": [
+    "shared",
+    "separate"
+  ],
+  "embedding_dim": 256,
+  "hidden_dim": 128,
+  "fixed_updates": 250000,
+  "label_seed": 2,
+  "split_seed": 1,
+  "train_fraction": 0.4,
+  "validation_fraction": 0.1,
+  "test_fraction": 0.5,
+  "split_sizes": [
+    4666,
+    1166,
+    5832
+  ],
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.001,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 1,
+    "full_batch": true
+  },
+  "evaluation_interval": 100,
+  "checkpoint_interval": 1000,
+  "report_metrics": "Use report definitions of class/nonclass errors and signed coefficients normalized by training logit RMS; character tables enter only after blind subspace correction.",
+  "checkpoint_selection": "Highest validation accuracy, then lowest validation cross entropy; freeze selected weights before reserved-test evaluation.",
+  "conditional_supplement": "If any baseline finishes below95% validation, retain that result and run a separately identified small-to-expanded route for that seed pair; do not relabel a fresh small model as continuation of the256d model.",
+  "repo_cleanup": "Deferred: source report contains unlocated or mismatched existing experiments."
+}

@@ -1,0 +1,38 @@
+{
+  "checkpoint": {
+    "file": "checkpoint_selected.pt",
+    "step": 245700
+  },
+  "selection": {
+    "rule": "Highest validation accuracy, then lowest validation cross entropy over the completed run",
+    "step": 245700,
+    "checkpoint_sha256": "a7e6f87e47679661dc87a7dc6097587ba3c1795d546226e343cc44394ea6f334",
+    "validation_at_selection": {
+      "loss": 9.693408173916396e-06,
+      "accuracy": 1.0
+    },
+    "test_used_for_selection": false
+  },
+  "dataset_sha256": "f5281b9d0813a429605e4b96a940cd437fb3200abcac98d41b631b39b2a6b9f6",
+  "device": "cpu",
+  "dtype": "float64",
+  "forward": "Direct operand lookup, concatenation, W, ReLU, U",
+  "train": {
+    "correct": 4666,
+    "count": 4666,
+    "accuracy": 1.0,
+    "loss": 1.4869129902856701e-06
+  },
+  "validation": {
+    "correct": 1166,
+    "count": 1166,
+    "accuracy": 1.0,
+    "loss": 9.711028786180673e-06
+  },
+  "test": {
+    "correct": 5832,
+    "count": 5832,
+    "accuracy": 1.0,
+    "loss": 1.3829941811216776e-05
+  }
+}

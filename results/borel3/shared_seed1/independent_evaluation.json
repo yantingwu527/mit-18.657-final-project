@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "file": "checkpoint_0250000.pt",
+    "step": 250000
+  },
+  "selection": {
+    "rule": "Fixed final step",
+    "step": 250000,
+    "test_used_for_selection": false
+  },
+  "dataset_sha256": "f5281b9d0813a429605e4b96a940cd437fb3200abcac98d41b631b39b2a6b9f6",
+  "device": "cpu",
+  "dtype": "float64",
+  "forward": "Direct operand lookup, concatenation, W, ReLU, U",
+  "train": {
+    "correct": 4666,
+    "count": 4666,
+    "accuracy": 1.0,
+    "loss": 1.6726983702148977e-06
+  },
+  "validation": {
+    "correct": 1166,
+    "count": 1166,
+    "accuracy": 1.0,
+    "loss": 6.257417069988304e-05
+  }
+}

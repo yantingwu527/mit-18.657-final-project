@@ -1,0 +1,26 @@
+{
+  "group": {
+    "order": 108,
+    "ordered_pairs": 11664,
+    "associative_triples_checked": 1259712,
+    "projective_points": 13,
+    "projective_action_products_checked": 11664,
+    "projective_action_faithful": true,
+    "element_order_counts": {
+      "1": 1,
+      "2": 27,
+      "3": 26,
+      "6": 54
+    }
+  },
+  "model": {
+    "paired_initial_E_left_W_U_match": true,
+    "one_registered_shared_embedding": true,
+    "optimized_forward_and_gradients_match_direct_float64": true,
+    "cpu_resume_exact": true,
+    "expanded_predictions_and_adam_state_preserved": true,
+    "new_paths_receive_gradients": true,
+    "mps_matches_cpu_forward_and_gradients": false,
+    "test_evaluated": false
+  }
+}

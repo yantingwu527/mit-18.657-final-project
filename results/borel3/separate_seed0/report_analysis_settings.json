@@ -1,0 +1,20 @@
+{
+  "dataset_sha256": "f5281b9d0813a429605e4b96a940cd437fb3200abcac98d41b631b39b2a6b9f6",
+  "evaluation_split": "validation",
+  "cutoff": 0.05,
+  "energy_target": 0.99,
+  "rank_cap": 54,
+  "model_settings": {
+    "embedding": "separate",
+    "d": 256,
+    "m": 128,
+    "initialization_seed": 0,
+    "source_step": 0
+  },
+  "code_sha256": {
+    "analyze_borel3.py": "c5e45b2bb046c8f8f1d74abf23647b91dcaa3ef758f510e77dc106d21f5faffb",
+    "borel3_metrics.py": "f9bd1331189a4c55ac01db8c8f708df8b7a913daf3df23be9621e6283270a3ef",
+    "borel3_reference.py": "1f0492c308df4dd62054b2e36a9ec37e6d6cab7061bd058fd6dae35d76f6540d",
+    "analyze.py": "66aa338aa30606061344de1936a8272fe23d1dab200140a9e4e22e2217887967"
+  }
+}

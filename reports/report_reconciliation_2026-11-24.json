@@ -1,0 +1,552 @@
+{
+  "audit_date": "2026-11-24",
+  "repo_head": "06a999816ccc5c1d7addde3e1fb632f0a522fced",
+  "source_pdf": {
+    "filename": "repsnn-experimental-report(1).pdf",
+    "sha256": "253da01ace41c20867f160d6042ee19a19b2d9eb7db4ff1d18797a0ce9d0a410"
+  },
+  "cleanup_decision": "not_performed_all_match_condition_unmet",
+  "all_report_claims_matched": false,
+  "scope": "Read-only comparison of PDF claims against current Git tree, local runs, committed original zip and release references. No large release download or new training.",
+  "status_definitions": {
+    "existingrepo": "Matching source or frozen model is committed. New measurements may be independently recomputed as noted.",
+    "zip": "Source is inside the committed 2026-11-15 reproducibility zip.",
+    "release-linked": "Repository links to a release; complete archive contents have not been inspected.",
+    "missing": "No matching artifact identified in audited locations, or identified run has different numerical identity.",
+    "architecture-unresolved": "Architecture identity unresolved; possible mislabel or additional shared runs with missing artifacts."
+  },
+  "claims": [
+    {
+      "id": "T1-C113",
+      "status": "existingrepo",
+      "claim": "C113 separate final counts, 300/27100 crossings and 26800 delay",
+      "artifacts": [
+        "results/c113/summary.json",
+        "results/c113/metadata.json"
+      ],
+      "verification": "matched",
+      "note": ""
+    },
+    {
+      "id": "T1-D59-separate",
+      "status": "missing",
+      "claim": "D59 separate final counts and 500/22000 crossings",
+      "artifacts": [],
+      "verification": "no matching implementation, configuration, weights or history located",
+      "note": ""
+    },
+    {
+      "id": "T1-D59-shared",
+      "status": "missing",
+      "claim": "D59 shared final counts and 500/23000 crossings",
+      "artifacts": [],
+      "verification": "no matching implementation, configuration, weights or history located",
+      "note": ""
+    },
+    {
+      "id": "T1-S5-separate",
+      "status": "existingrepo",
+      "claim": "S5 separate counts and 400/68800 crossings",
+      "artifacts": [
+        "results/s5/summary.json"
+      ],
+      "verification": "matched",
+      "note": ""
+    },
+    {
+      "id": "T1-S5-shared",
+      "status": "missing",
+      "claim": "S5 shared seed 2 crossing at 116700",
+      "artifacts": [
+        "results/s5_embedding_comparison/comparison_summary.json",
+        "runs/s5_embedding_comparison/d256-m128-shared-seed2/metrics.csv"
+      ],
+      "verification": "conflicts with identified run",
+      "note": "Identified run crosses at 75200; seeds 3/4 cross at 55900/119400. An alternate run needs its own artifacts."
+    },
+    {
+      "id": "T2-shared-0-17",
+      "status": "existingrepo",
+      "claim": "Shared small 1243/2822 at 1M, shared expansion and 1087000 selected test checkpoint",
+      "artifacts": [
+        "results/psl2_f7_shared/summary.json",
+        "results/psl2_f7_shared/small/independent_evaluation.json",
+        "results/psl2_f7_shared/expanded/independent_evaluation.json",
+        "results/psl2_f7_shared/test_evaluation.json"
+      ],
+      "verification": "matched",
+      "note": ""
+    },
+    {
+      "id": "T2-separate-0-17",
+      "status": "zip",
+      "claim": "Separate seed 0 small and expansion 0/17, fresh large seed 17 and reserved-test result",
+      "artifacts": [
+        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
+        "results/psl2_f7/independent_verification.json",
+        "results/psl2_f7/RESULTS.md"
+      ],
+      "verification": "source located and recorded counts matched",
+      "note": ""
+    },
+    {
+      "id": "T2-separate-seed-sweep",
+      "status": "release-linked",
+      "claim": "Separate base seed 1 and expansions 0/18, 0/19, 1/17",
+      "artifacts": [
+        "results/psl2_f7/RESULTS.md",
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "report text located; release archive not downloaded or checked",
+      "note": ""
+    },
+    {
+      "id": "T2-last-expanded-row",
+      "status": "architecture-unresolved",
+      "claim": "Row calls all four seed pairs 0/17,1/17,0/18,0/19 Shared",
+      "artifacts": [
+        "results/psl2_f7_shared/summary.json",
+        "results/psl2_f7/RESULTS.md"
+      ],
+      "verification": "Published separate routes located; identity of the additional shared routes named in the PDF is unestablished.",
+      "note": "The located shared route is 0/17. Published separate routes 0/17,0/18,0/19,1/17 also finish at 100%, but matching seeds and accuracy do not prove run identity. If these are the published separate routes, correct their labels. If additional shared experiments were run, provide their source code, configurations, frozen weights and histories."
+    },
+    {
+      "id": "T2-base1-crossings",
+      "status": "release-linked",
+      "claim": "Base seed 1 train/validation 99% at 43000/112400",
+      "artifacts": [
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "not independently verified from source history",
+      "note": ""
+    },
+    {
+      "id": "T3-C113-S5separate-PSLshared",
+      "status": "existingrepo",
+      "claim": "Table 3 nonclass/class residuals for three identified final models",
+      "artifacts": [
+        "results/c113/model_weights.npz",
+        "results/s5/model_weights.npz",
+        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
+        "reports/audit_report.py"
+      ],
+      "verification": "independently recomputed",
+      "note": "C113 0/18.89905%; S5 separate 41.08840/2.80538%; PSL shared 79.00278/7.50251%."
+    },
+    {
+      "id": "T3-D59-S5shared",
+      "status": "missing",
+      "claim": "Table 3 D59 separate/shared and alternate S5 shared residuals",
+      "artifacts": [],
+      "verification": "matching frozen weights not located",
+      "note": ""
+    },
+    {
+      "id": "T3-PSLseparate0-17",
+      "status": "zip",
+      "claim": "Separate 0/17 nonclass/class 85.21/10.53%",
+      "artifacts": [
+        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip"
+      ],
+      "verification": "weights available; new validation-normalized diagnostic not recomputed here",
+      "note": ""
+    },
+    {
+      "id": "T3-PSL-seed-sweep",
+      "status": "release-linked",
+      "claim": "Separate 0/18,0/19,1/17,base1 residuals",
+      "artifacts": [
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "requires linked release checkpoints and new diagnostic code",
+      "note": ""
+    },
+    {
+      "id": "T4-identified-three",
+      "status": "existingrepo",
+      "claim": "Key logits C113 ±{2,3,8,12,25,40,44}, S5 separate sign/std, PSL shared V7",
+      "artifacts": [
+        "results/c113/model_weights.npz",
+        "results/s5/model_weights.npz",
+        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
+        "reports/audit_report.py"
+      ],
+      "verification": "independently recomputed at signed train-normalized cutoff 0.05",
+      "note": ""
+    },
+    {
+      "id": "T4-D59-S5shared",
+      "status": "missing",
+      "claim": "Key logit representations for D59 and alternate S5 shared",
+      "artifacts": [],
+      "verification": "matching frozen weights not located",
+      "note": ""
+    },
+    {
+      "id": "T4-PSLseparate0-17",
+      "status": "zip",
+      "claim": "Separate 0/17 V6,V7 logit components",
+      "artifacts": [
+        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip"
+      ],
+      "verification": "weights available; cutoff not independently recomputed here",
+      "note": ""
+    },
+    {
+      "id": "T4-PSL-seed-sweep",
+      "status": "release-linked",
+      "claim": "Separate 0/18,0/19,1/17,base1 logit components",
+      "artifacts": [
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "requires linked release checkpoints",
+      "note": ""
+    },
+    {
+      "id": "T5-C113-S5separate",
+      "status": "existingrepo",
+      "claim": "Raw correction ranks, energy and distance for C113 and S5 separate",
+      "artifacts": [
+        "results/c113/summary.json",
+        "results/s5/summary.json"
+      ],
+      "verification": "matched final_features side-specific fields",
+      "note": ""
+    },
+    {
+      "id": "T5-PSLshared-separate",
+      "status": "existingrepo",
+      "claim": "PSL shared raw26→0 and separate raw33→20/32→20",
+      "artifacts": [
+        "results/psl2_f7_shared/expanded/analysis_summary.json",
+        "results/psl2_f7_shared/reference/analysis_summary.json"
+      ],
+      "verification": "matched",
+      "note": ""
+    },
+    {
+      "id": "T5-D59",
+      "status": "missing",
+      "claim": "D59 raw correction rows",
+      "artifacts": [],
+      "verification": "matching artifacts not located",
+      "note": ""
+    },
+    {
+      "id": "T5-S5shared",
+      "status": "missing",
+      "claim": "Alternate S5 shared raw31→17,98.53% corrected energy,D0.540",
+      "artifacts": [
+        "results/s5_embedding_comparison/comparison_summary.json"
+      ],
+      "verification": "conflicts with identified run",
+      "note": "Identified shared seed2 raw30→17, corrected98.5593%, D0.525924. Preserve both run identities until source found."
+    },
+    {
+      "id": "T6-all",
+      "status": "existingrepo",
+      "claim": "All eight shared/separate final raw/effective/output correction rows",
+      "artifacts": [
+        "results/psl2_f7_shared/expanded/analysis_summary.json",
+        "results/psl2_f7_shared/reference/analysis_summary.json",
+        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
+        "reports/audit_report.py"
+      ],
+      "verification": "matched; shared raw one-sided rows independently recomputed",
+      "note": "Shared raw L54.17450%, R54.29798%, rank26→7, D0.758789. Other rows directly match committed summaries."
+    },
+    {
+      "id": "T6-ablation",
+      "status": "existingrepo",
+      "claim": "Keep V7 gives2822 correct; remove V7 gives21",
+      "artifacts": [
+        "results/psl2_f7_shared/expanded/independent_evaluation.json"
+      ],
+      "verification": "matched irrep_ablations",
+      "note": ""
+    },
+    {
+      "id": "T7-C113-S5separate-PSLshared",
+      "status": "existingrepo",
+      "claim": "Cutoff intervals for C113 L/R, S5 separate and PSL shared effective/output",
+      "artifacts": [
+        "results/c113/model_weights.npz",
+        "results/s5/model_weights.npz",
+        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
+        "reports/audit_report.py"
+      ],
+      "verification": "independently recomputed",
+      "note": "Intervals match reported rounding; recovered constituent sets and faithfulness supported by extraction summaries."
+    },
+    {
+      "id": "T7-D59-S5shared",
+      "status": "missing",
+      "claim": "Cutoff intervals and constituents for D59 and alternate S5 shared",
+      "artifacts": [],
+      "verification": "matching frozen weights not located",
+      "note": ""
+    },
+    {
+      "id": "T7-PSLseparate0-17",
+      "status": "zip",
+      "claim": "Separate0/17 raw V6,V7 and effective V7 intervals",
+      "artifacts": [
+        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
+        "results/psl2_f7_shared/reference/analysis_summary.json"
+      ],
+      "verification": "constituent sets matched; intervals not recomputed here",
+      "note": ""
+    },
+    {
+      "id": "T7-PSLseparate1-17",
+      "status": "release-linked",
+      "claim": "Separate1/17 raw no interval and effective V6 interval",
+      "artifacts": [
+        "results/psl2_f7/RESULTS.md",
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "constituent types reported; numeric intervals and ordering need release weights",
+      "note": ""
+    },
+    {
+      "id": "F1",
+      "status": "missing",
+      "claim": "D59 and S5 training curves",
+      "artifacts": [
+        "results/s5/accuracy.png",
+        "runs/s5/metrics.csv"
+      ],
+      "verification": "S5 separate located; D59 and alternate S5 shared unresolved",
+      "note": ""
+    },
+    {
+      "id": "F2",
+      "status": "existingrepo",
+      "claim": "PSL shared/separate0/17 trajectories",
+      "artifacts": [
+        "results/psl2_f7_shared/learning_curves.png",
+        "results/psl2_f7_shared/loss_curves.png",
+        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
+        "runs/psl2_f7_shared/seed0/small/metrics.jsonl",
+        "runs/psl2_f7_shared/seed0/expanded/metrics.jsonl"
+      ],
+      "verification": "matched figure provenance",
+      "note": "Shared numeric histories remain local only; separate histories are inside committed zip."
+    },
+    {
+      "id": "F3-D59-S5shared",
+      "status": "missing",
+      "claim": "D59 and alternate S5 shared class-error trajectories",
+      "artifacts": [],
+      "verification": "weights, numeric measurements and plotting source not located",
+      "note": ""
+    },
+    {
+      "id": "F3-PSL",
+      "status": "release-linked",
+      "claim": "Separate0/19 expansion and base1 coefficient trajectories",
+      "artifacts": [
+        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+      ],
+      "verification": "linked release advertises intermediate checkpoints; contents not checked",
+      "note": ""
+    },
+    {
+      "id": "F4",
+      "status": "missing",
+      "claim": "D59 separate226 logged perfect steps and checkpoint class errors",
+      "artifacts": [],
+      "verification": "no matching history or checkpoints located",
+      "note": ""
+    }
+  ],
+  "independent_frozen_weight_checks": {
+    "repo_head": "06a999816ccc5c1d7addde3e1fb632f0a522fced",
+    "source_pdf": {
+      "filename": "repsnn-experimental-report(1).pdf",
+      "sha256": "253da01ace41c20867f160d6042ee19a19b2d9eb7db4ff1d18797a0ce9d0a410"
+    },
+    "measurements": {
+      "C113 separate": {
+        "nonclass_percent": 0.0,
+        "class_percent": 18.89904568527726,
+        "train_normalized_signed_scores": {
+          "trivial": -3.566163768252772e-17,
+          "k=1": 0.0006381914947762929,
+          "k=2": 0.40785751511322793,
+          "k=3": 0.43949858923597357,
+          "k=4": 0.019700621637985864,
+          "k=5": 0.0009601612259572824,
+          "k=6": 0.02746813738417364,
+          "k=7": 0.0007840390426250499,
+          "k=8": 0.056111398723717114,
+          "k=9": 0.0019216708227141148,
+          "k=10": 0.0008077470728012596,
+          "k=11": 0.0011136544406467224,
+          "k=12": 0.48924548989016114,
+          "k=13": 0.000497205405346734,
+          "k=14": 0.0011563030649759203,
+          "k=15": 0.0005779788002906706,
+          "k=16": 0.0011064617540821762,
+          "k=17": 0.0011845307987428124,
+          "k=18": 0.0012404997467810105,
+          "k=19": 0.0003560407645644337,
+          "k=20": 0.0014093331091153713,
+          "k=21": 0.0010408577535245878,
+          "k=22": 0.0009090748827414989,
+          "k=23": 0.0010577953084418583,
+          "k=24": 0.03216618248612287,
+          "k=25": 0.33768052785551134,
+          "k=26": 0.0008559236363486754,
+          "k=27": 0.0007325607853059591,
+          "k=28": 0.000980092059937389,
+          "k=29": 0.0008037184678974552,
+          "k=30": 0.0010715576604504802,
+          "k=31": 0.001185369558422675,
+          "k=32": 0.0012768776352984628,
+          "k=33": 0.021948316504652888,
+          "k=34": 0.0014836839946921797,
+          "k=35": 0.001481398277825131,
+          "k=36": 0.002000332434864142,
+          "k=37": 0.0011915731384029484,
+          "k=38": 0.0006441410754742291,
+          "k=39": 0.0011866096699849114,
+          "k=40": 0.40937566712037854,
+          "k=41": 0.0009117510665552295,
+          "k=42": 0.0007062481883316396,
+          "k=43": 0.000915730288352937,
+          "k=44": 0.2823470026469976,
+          "k=45": 0.0010442054658793983,
+          "k=46": 0.00108429887837732,
+          "k=47": 0.0003265798833691842,
+          "k=48": 0.0008312551601607636,
+          "k=49": 0.0014436924528168481,
+          "k=50": 0.02257807597248823,
+          "k=51": 0.001237863928655248,
+          "k=52": 0.0012283056118652302,
+          "k=53": 0.0009083413800594238,
+          "k=54": 0.00101060757932866,
+          "k=55": 0.0014320297017060462,
+          "k=56": 0.0011174849840224921
+        },
+        "selected_at_0.05": [
+          "k=2",
+          "k=3",
+          "k=8",
+          "k=12",
+          "k=25",
+          "k=40",
+          "k=44"
+        ]
+      },
+      "S5 separate": {
+        "nonclass_percent": 41.088402430465685,
+        "class_percent": 2.805376005301892,
+        "train_normalized_signed_scores": {
+          "trivial": -2.6730594398926303e-18,
+          "sign": 0.4932293065626699,
+          "standard": 0.7671359583393256,
+          "standard_sign": 0.0010192516211361058,
+          "5d": 0.0021455552867362276,
+          "5d_sign": 0.0015686478513921025,
+          "6d": 0.0017258163297423005
+        },
+        "selected_at_0.05": [
+          "sign",
+          "standard"
+        ]
+      },
+      "PSL2(F7) shared 0/17": {
+        "nonclass_percent": 79.0027757023065,
+        "class_percent": 7.502509661436334,
+        "train_normalized_signed_scores": {
+          "trivial": 6.3548181618976724e-18,
+          "3d": 0.0011574980300272668,
+          "3d_conjugate": 0.0011574980300272668,
+          "6d": 0.0039121421018145554,
+          "7d": 0.614845117840987,
+          "8d": 0.0030060899368912724
+        },
+        "selected_at_0.05": [
+          "7d"
+        ]
+      }
+    },
+    "cutoff_intervals": {
+      "C113 separate raw left": {
+        "lower_open": 0.03216618248612287,
+        "upper_closed": 0.056111398723717114
+      },
+      "C113 separate raw right": {
+        "lower_open": 0.056111398723717114,
+        "upper_closed": 0.2823470026469976
+      },
+      "S5 separate raw left/right": {
+        "lower_open": 0.0021455552867362276,
+        "upper_closed": 0.4932293065626699
+      },
+      "PSL2(F7) shared effective/output": {
+        "lower_open": 0.0039121421018145554,
+        "upper_closed": 0.614845117840987
+      }
+    },
+    "shared_raw_one_sided_corrections": {
+      "left": {
+        "initial_rank": 26,
+        "corrected_rank": 7,
+        "initial_energy_percent": 99.04399395559534,
+        "corrected_energy_percent": 54.174497228204054,
+        "energy_loss_pp": 44.86949672739129,
+        "projector_distance": 0.758789002631739
+      },
+      "right": {
+        "initial_rank": 26,
+        "corrected_rank": 7,
+        "initial_energy_percent": 99.04399395559534,
+        "corrected_energy_percent": 54.29797967022214,
+        "energy_loss_pp": 44.74601428537321,
+        "projector_distance": 0.758788584672154
+      }
+    },
+    "artifact_sha256": {
+      "results/c113/metadata.json": "94677ab141240325b8be6527e99b120a38352e7023dbb723e4a1d440ea9d28ed",
+      "results/c113/model_weights.npz": "8c92aca5f848d698ef85011bca0f8973986a5e539fa4cc0206117c77d505a6b6",
+      "results/s5/metadata.json": "f62a4f549ac27c79a5076d2dffc707fbd88f21f598e93fdbd619488584fddfbc",
+      "results/s5/model_weights.npz": "7fd9b23c180d6ed57f07250ed975a561a8888ebf6ac328fcb5cf36896ab5200e",
+      "results/psl2_f7_shared/expanded/metadata.json": "a633b6a5929813df5aefc77c1da1bc62b2dca606872415312a2aa95ea04ee8b3",
+      "results/psl2_f7_shared/expanded/final_mlp_weights.npz": "1ad460e8ef298829292d269ee3b2491f74bde2eb515ed53edd2b26dfff55416e"
+    }
+  },
+  "cleanup": {
+    "performed": [],
+    "preserve": [
+      "All tracked code/results and the source PDF",
+      "runs/c113: full numeric histories and intermediate optimizer checkpoints",
+      "runs/s5: numeric history and intermediate optimizer checkpoints",
+      "runs/s5_embedding_comparison: shared final/intermediate weights and histories have no complete committed model archive",
+      "runs/psl2_f7_shared/seed0: numeric trajectories, 1.02M milestone weights, source snapshots and Adam states are local-only",
+      "Any D59 and alternate S5 shared data once located",
+      "Any original release package and manifest until checksum verification"
+    ],
+    "conditional_regenerable_candidates": [
+      "runs/psl2_f7_reference exact extraction of committed zip, after manifest comparison and separation of added analyses",
+      "Audit PDF renderings and generated temporary plots, after preserving source PDF and audit results",
+      "Interpreter caches with no unique research content"
+    ],
+    "reason": "D59 and alternate S5 shared run are unresolved; several PSL seed-sweep claims are release-linked only. The requested all-match condition is not met, so retain all old data."
+  },
+  "editorial_findings": [
+    "Opening sentence saying the same learned lookup table is used for separate and shared models is inconsistent with separate operand tables.",
+    "Table2 final expanded row has unresolved architecture identities: possible mislabel of published separate routes or additional shared runs with missing artifacts.",
+    "Direct fresh-large failure is an observed seed-specific result; base seed1 small already reaches99.82%, so broad failure-probability language exceeds these runs.",
+    "The Table3 nonclass-is-always-huge sentence has the explicit cyclic exception with zero nonclass residual.",
+    "New class residuals use a class-projection denominator and training-fitted coefficient mean; old relative_residual CSV fields are different quantities."
+  ],
+  "reference_release": "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23",
+  "committed_zip_sha256": "0ed945b373e0989c3856d9523bddf7860ba237cba3bd36646235157e774a2040",
+  "user_clarification": {
+    "date": "2026-11-24",
+    "summary": "The user stated that an unlocated experiment may have been run externally by a group member's friend; treat unlocated material as absent from the current repository rather than continuing to search."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "method": "Class averaging directly on aligned logits; explicit translated-projector averaging",
+  "shared": {
+    "step": 250000,
+    "nonclass_error": 0.5774859575806804,
+    "class_error": 0.072581926388876,
+    "reported_nonclass": 0.5774859575806804,
+    "reported_class": 0.0725819263888756,
+    "extractions": [
+      {
+        "feature": "embed_shared",
+        "action": "both",
+        "initial_rank": 22,
+        "corrected_rank": 10,
+        "constituents": [
+          "1d_2",
+          "1d_3",
+          "2d_1",
+          "2d_2"
+        ],
+        "matrix_kernel_labels": [
+          33,
+          50,
+          71
+        ],
+        "kernel_matrices": [
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "faithful": false,
+        "max_group_law_error": 5.7246834400849705e-15,
+        "cutoff_lower": 0.2768119966832616,
+        "cutoff_upper": 0.2846117904963105,
+        "cutoff_exists": true
+      }
+    ]
+  },
+  "separate": {
+    "step": 250000,
+    "nonclass_error": 0.6945887307813682,
+    "class_error": 0.12550405030759457,
+    "reported_nonclass": 0.6945887307813681,
+    "reported_class": 0.12550405030759457,
+    "extractions": [
+      {
+        "feature": "embed_left",
+        "action": "left",
+        "initial_rank": 13,
+        "corrected_rank": 13,
+        "constituents": [
+          "1d_1",
+          "1d_2",
+          "1d_3",
+          "2d_1",
+          "2d_2",
+          "6d_2"
+        ],
+        "matrix_kernel_labels": [
+          71
+        ],
+        "kernel_matrices": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "faithful": true,
+        "max_group_law_error": 5.386213183964264e-15,
+        "cutoff_lower": 0.10538476964196083,
+        "cutoff_upper": -4.462532188321722e-05,
+        "cutoff_exists": false
+      },
+      {
+        "feature": "embed_right",
+        "action": "right",
+        "initial_rank": 14,
+        "corrected_rank": 14,
+        "constituents": [
+          "1d_1",
+          "1d_2",
+          "2d_1",
+          "2d_2",
+          "2d_4",
+          "6d_2"
+        ],
+        "matrix_kernel_labels": [
+          71
+        ],
+        "kernel_matrices": [
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "faithful": true,
+        "max_group_law_error": 5.055352453884294e-15,
+        "cutoff_lower": 0.0035473091805016087,
+        "cutoff_upper": 0.10538476964196083,
+        "cutoff_exists": true
+      }
+    ]
+  }
+}
