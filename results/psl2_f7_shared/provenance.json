@@ -1,6 +1,6 @@
 {
   "reference_commit": "adb6769",
-  "reference_archive": "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
+  "reference_archive": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
   "reference_archive_sha256": "0ed945b373e0989c3856d9523bddf7860ba237cba3bd36646235157e774a2040",
   "dataset_sha256": "cf29e6c4e897a4e78209e7014e69aa11b36d1f8d217f9b8770d3a98cd63fb5b2",
   "source_snapshot_sha256": {
@@ -12,5 +12,6 @@
   "final_training_step": 1120000,
   "selected_test_checkpoint_step": 1087000,
   "source_snapshot_note": "The recorded source hash identifies the training-start snapshot. The committed trainer additionally refreshes its parameter dictionary after moving the expanded model to the device, a defensive compatibility change. The saved expansion checkpoint was independently verified to preserve all old weight and Adam moment blocks and step counters.",
-  "saved_expansion_weight_and_optimizer_transfer_verified": true
+  "saved_expansion_weight_and_optimizer_transfer_verified": true,
+  "curated_reference": "results/psl2_f7/report_runs/"
 }

@@ -1,0 +1,46 @@
+{
+  "run": "base0_exp18_expanded",
+  "architecture": "separate",
+  "step": 1020000,
+  "parent_run": "m64_d32_1m_seed0",
+  "dataset_sha256": "cf29e6c4e897a4e78209e7014e69aa11b36d1f8d217f9b8770d3a98cd63fb5b2",
+  "first_recorded_train_99": 1000000,
+  "first_recorded_validation_99": 1010400,
+  "prediction_measurements": 201,
+  "report_diagnostic_measurements": 2,
+  "metrics": {
+    "train": {
+      "correct": 11290,
+      "count": 11290,
+      "accuracy": 1.0,
+      "loss": 6.4965854628622115e-06
+    },
+    "validation": {
+      "correct": 2821,
+      "count": 2822,
+      "accuracy": 0.9996456413890857,
+      "loss": 0.002745820069511074
+    }
+  },
+  "source": {
+    "checkpoint": "https://github.com/yantingwu527/mit-18.657-final-project/releases/download/psl2-f7-seed-sweep-2026-11-23/psl2-f7-seed-sweep-results.tar.gz::psl2-f7-seed-sweep/base0_exp18_expanded/checkpoint_1020000.pt",
+    "checkpoint_sha256": "32686fb11472154ba1702714fbf7e8590535f7164b838f11c88d87750e711859",
+    "config_sha256": "4581bf0346359cdf0827adaad112e2e11aa9d02970902ea32fc431284bed9a15",
+    "summary_sha256": "1b9e89dcd9e5c6ab6be745886e66bb3bf65968f6786ab24517c0dcbbaebf69d5",
+    "metrics_sha256": "1f42662a0c527496b06dd4e75a190718dc37662abad17797afe84355973571fe"
+  },
+  "raw_optimizer_state_exported": false,
+  "source_best_validation": {
+    "step": 1020000,
+    "adaptation_step": 20000,
+    "train": {
+      "loss": 6.477624538092641e-06,
+      "accuracy": 1.0
+    },
+    "validation": {
+      "loss": 0.0027458055410534143,
+      "accuracy": 0.9996456503868103
+    },
+    "elapsed_seconds": 132.49939737498062
+  }
+}

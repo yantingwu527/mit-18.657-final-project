@@ -1,367 +1,425 @@
 {
   "audit_date": "2026-11-24",
-  "repo_head": "06a999816ccc5c1d7addde3e1fb632f0a522fced",
+  "repo_before_curation": "56caa754b90a37993bbaa99bbd4199aff904613d",
   "source_pdf": {
     "filename": "repsnn-experimental-report(1).pdf",
     "sha256": "253da01ace41c20867f160d6042ee19a19b2d9eb7db4ff1d18797a0ce9d0a410"
   },
-  "cleanup_decision": "not_performed_all_match_condition_unmet",
-  "all_report_claims_matched": false,
-  "scope": "Read-only comparison of PDF claims against current Git tree, local runs, committed original zip and release references. No large release download or new training.",
+  "cleanup_decision": "performed_with_recoverable_archive_and_explicit_borel_exception",
+  "all_report_numeric_data_present": true,
+  "all_report_claims_matched_as_written": false,
+  "scope": "Current Git evidence plus both downloaded original releases, verified payload manifests, independent final-weight and checkpoint diagnostic calculations. No replacement training or edits to the source PDF.",
   "status_definitions": {
-    "existingrepo": "Matching source or frozen model is committed. New measurements may be independently recomputed as noted.",
-    "zip": "Source is inside the committed 2026-11-15 reproducibility zip.",
-    "release-linked": "Repository links to a release; complete archive contents have not been inspected.",
-    "missing": "No matching artifact identified in audited locations, or identified run has different numerical identity.",
-    "architecture-unresolved": "Architecture identity unresolved; possible mislabel or additional shared runs with missing artifacts."
+    "in-repo": "The current Git tree contains matching numeric evidence and necessary split/final-weight data; full original optimizer collections remain in verified repository releases.",
+    "architecture-label-mismatch": "Reported numbers exist, but the PDF architecture label is not supported by the source model."
   },
   "claims": [
     {
       "id": "T1-C113",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "C113 separate final counts, 300/27100 crossings and 26800 delay",
       "artifacts": [
         "results/c113/summary.json",
-        "results/c113/metadata.json"
+        "results/c113/curve_measurements.csv"
       ],
-      "verification": "matched",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T1-D59-separate",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 separate final counts and 500/22000 crossings",
-      "artifacts": [],
-      "verification": "no matching implementation, configuration, weights or history located",
+      "artifacts": [
+        "results/d59/separate-seed2/metadata.json",
+        "results/d59/separate-seed2/learning_measurements.csv",
+        "reports/source_evidence/independent_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T1-D59-shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 shared final counts and 500/23000 crossings",
-      "artifacts": [],
-      "verification": "no matching implementation, configuration, weights or history located",
+      "artifacts": [
+        "results/d59/shared-seed2/metadata.json",
+        "results/d59/shared-seed2/learning_measurements.csv",
+        "reports/source_evidence/independent_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T1-S5-separate",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "S5 separate counts and 400/68800 crossings",
       "artifacts": [
-        "results/s5/summary.json"
+        "results/s5/summary.json",
+        "results/s5/curve_measurements.csv"
       ],
-      "verification": "matched",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T1-S5-shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "S5 shared seed 2 crossing at 116700",
       "artifacts": [
-        "results/s5_embedding_comparison/comparison_summary.json",
-        "runs/s5_embedding_comparison/d256-m128-shared-seed2/metrics.csv"
+        "results/s5/shared-seed2-crossing-116700/metadata.json",
+        "results/s5/shared-seed2-crossing-116700/learning_measurements.csv",
+        "reports/source_evidence/independent_verification.json"
       ],
-      "verification": "conflicts with identified run",
-      "note": "Identified run crosses at 75200; seeds 3/4 cross at 55900/119400. An alternate run needs its own artifacts."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "T2-shared-0-17",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Shared small 1243/2822 at 1M, shared expansion and 1087000 selected test checkpoint",
       "artifacts": [
+        "results/psl2_f7/report_runs/verification.json",
         "results/psl2_f7_shared/summary.json",
-        "results/psl2_f7_shared/small/independent_evaluation.json",
-        "results/psl2_f7_shared/expanded/independent_evaluation.json",
-        "results/psl2_f7_shared/test_evaluation.json"
+        "results/psl2_f7/report_runs/README.md",
+        "reports/report_value_verification.json"
       ],
-      "verification": "matched",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T2-separate-0-17",
-      "status": "zip",
+      "status": "in-repo",
       "claim": "Separate seed 0 small and expansion 0/17, fresh large seed 17 and reserved-test result",
       "artifacts": [
-        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
-        "results/psl2_f7/independent_verification.json",
-        "results/psl2_f7/RESULTS.md"
+        "results/psl2_f7/report_runs/verification.json",
+        "results/psl2_f7_shared/summary.json",
+        "results/psl2_f7/report_runs/README.md",
+        "reports/report_value_verification.json"
       ],
-      "verification": "source located and recorded counts matched",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T2-separate-seed-sweep",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Separate base seed 1 and expansions 0/18, 0/19, 1/17",
       "artifacts": [
-        "results/psl2_f7/RESULTS.md",
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "results/psl2_f7/report_runs/verification.json",
+        "results/psl2_f7_shared/summary.json",
+        "results/psl2_f7/report_runs/README.md",
+        "reports/report_value_verification.json"
       ],
-      "verification": "report text located; release archive not downloaded or checked",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T2-last-expanded-row",
-      "status": "architecture-unresolved",
+      "status": "architecture-label-mismatch",
       "claim": "Row calls all four seed pairs 0/17,1/17,0/18,0/19 Shared",
       "artifacts": [
+        "results/psl2_f7/report_runs/verification.json",
         "results/psl2_f7_shared/summary.json",
-        "results/psl2_f7/RESULTS.md"
+        "results/psl2_f7/report_runs/README.md",
+        "reports/report_value_verification.json"
       ],
-      "verification": "Published separate routes located; identity of the additional shared routes named in the PDF is unestablished.",
-      "note": "The located shared route is 0/17. Published separate routes 0/17,0/18,0/19,1/17 also finish at 100%, but matching seeds and accuracy do not prove run identity. If these are the published separate routes, correct their labels. If additional shared experiments were run, provide their source code, configurations, frozen weights and histories."
+      "verification": "Only shared 0/17 is supplied; the available additional seed-sweep models use separate embeddings.",
+      "note": "The reported correct counts exist, but source architecture identities do not validate the PDF row as written. Correct the row or supply the intended shared models."
     },
     {
       "id": "T2-base1-crossings",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Base seed 1 train/validation 99% at 43000/112400",
       "artifacts": [
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "results/psl2_f7/report_runs/verification.json",
+        "results/psl2_f7_shared/summary.json",
+        "results/psl2_f7/report_runs/README.md",
+        "reports/report_value_verification.json"
       ],
-      "verification": "not independently verified from source history",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T3-C113-S5separate-PSLshared",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Table 3 nonclass/class residuals for three identified final models",
       "artifacts": [
-        "results/c113/model_weights.npz",
-        "results/s5/model_weights.npz",
-        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
-        "reports/audit_report.py"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "independently recomputed",
-      "note": "C113 0/18.89905%; S5 separate 41.08840/2.80538%; PSL shared 79.00278/7.50251%."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "T3-D59-S5shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "Table 3 D59 separate/shared and alternate S5 shared residuals",
-      "artifacts": [],
-      "verification": "matching frozen weights not located",
+      "artifacts": [
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T3-PSLseparate0-17",
-      "status": "zip",
+      "status": "in-repo",
       "claim": "Separate 0/17 nonclass/class 85.21/10.53%",
       "artifacts": [
-        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "weights available; new validation-normalized diagnostic not recomputed here",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T3-PSL-seed-sweep",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Separate 0/18,0/19,1/17,base1 residuals",
       "artifacts": [
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "requires linked release checkpoints and new diagnostic code",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T4-identified-three",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Key logits C113 ±{2,3,8,12,25,40,44}, S5 separate sign/std, PSL shared V7",
       "artifacts": [
-        "results/c113/model_weights.npz",
-        "results/s5/model_weights.npz",
-        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
-        "reports/audit_report.py"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "independently recomputed at signed train-normalized cutoff 0.05",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T4-D59-S5shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "Key logit representations for D59 and alternate S5 shared",
-      "artifacts": [],
-      "verification": "matching frozen weights not located",
+      "artifacts": [
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T4-PSLseparate0-17",
-      "status": "zip",
+      "status": "in-repo",
       "claim": "Separate 0/17 V6,V7 logit components",
       "artifacts": [
-        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "weights available; cutoff not independently recomputed here",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T4-PSL-seed-sweep",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Separate 0/18,0/19,1/17,base1 logit components",
       "artifacts": [
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "requires linked release checkpoints",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T5-C113-S5separate",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Raw correction ranks, energy and distance for C113 and S5 separate",
       "artifacts": [
-        "results/c113/summary.json",
-        "results/s5/summary.json"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "matched final_features side-specific fields",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T5-PSLshared-separate",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "PSL shared raw26→0 and separate raw33→20/32→20",
       "artifacts": [
-        "results/psl2_f7_shared/expanded/analysis_summary.json",
-        "results/psl2_f7_shared/reference/analysis_summary.json"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "matched",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T5-D59",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 raw correction rows",
-      "artifacts": [],
-      "verification": "matching artifacts not located",
+      "artifacts": [
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T5-S5shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "Alternate S5 shared raw31→17,98.53% corrected energy,D0.540",
       "artifacts": [
-        "results/s5_embedding_comparison/comparison_summary.json"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "conflicts with identified run",
-      "note": "Identified shared seed2 raw30→17, corrected98.5593%, D0.525924. Preserve both run identities until source found."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "T6-all",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "All eight shared/separate final raw/effective/output correction rows",
       "artifacts": [
-        "results/psl2_f7_shared/expanded/analysis_summary.json",
-        "results/psl2_f7_shared/reference/analysis_summary.json",
-        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
-        "reports/audit_report.py"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "matched; shared raw one-sided rows independently recomputed",
-      "note": "Shared raw L54.17450%, R54.29798%, rank26→7, D0.758789. Other rows directly match committed summaries."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "T6-ablation",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Keep V7 gives2822 correct; remove V7 gives21",
       "artifacts": [
         "results/psl2_f7_shared/expanded/independent_evaluation.json"
       ],
-      "verification": "matched irrep_ablations",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T7-C113-S5separate-PSLshared",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "Cutoff intervals for C113 L/R, S5 separate and PSL shared effective/output",
       "artifacts": [
-        "results/c113/model_weights.npz",
-        "results/s5/model_weights.npz",
-        "results/psl2_f7_shared/expanded/final_mlp_weights.npz",
-        "reports/audit_report.py"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "independently recomputed",
-      "note": "Intervals match reported rounding; recovered constituent sets and faithfulness supported by extraction summaries."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "T7-D59-S5shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "Cutoff intervals and constituents for D59 and alternate S5 shared",
-      "artifacts": [],
-      "verification": "matching frozen weights not located",
+      "artifacts": [
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T7-PSLseparate0-17",
-      "status": "zip",
+      "status": "in-repo",
       "claim": "Separate0/17 raw V6,V7 and effective V7 intervals",
       "artifacts": [
-        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
-        "results/psl2_f7_shared/reference/analysis_summary.json"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "constituent sets matched; intervals not recomputed here",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "T7-PSLseparate1-17",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Separate1/17 raw no interval and effective V6 interval",
       "artifacts": [
-        "results/psl2_f7/RESULTS.md",
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "reports/repsnn_experimental_diagnostics.json",
+        "reports/source_evidence/measurements.json",
+        "reports/report_value_verification.json"
       ],
-      "verification": "constituent types reported; numeric intervals and ordering need release weights",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "F1",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 and S5 training curves",
       "artifacts": [
-        "results/s5/accuracy.png",
-        "runs/s5/metrics.csv"
+        "results/d59/separate-seed2/learning_measurements.csv",
+        "results/d59/shared-seed2/learning_measurements.csv",
+        "results/s5/curve_measurements.csv",
+        "results/s5/shared-seed2-crossing-116700/learning_measurements.csv"
       ],
-      "verification": "S5 separate located; D59 and alternate S5 shared unresolved",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "F2",
-      "status": "existingrepo",
+      "status": "in-repo",
       "claim": "PSL shared/separate0/17 trajectories",
       "artifacts": [
-        "results/psl2_f7_shared/learning_curves.png",
-        "results/psl2_f7_shared/loss_curves.png",
-        "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip",
-        "runs/psl2_f7_shared/seed0/small/metrics.jsonl",
-        "runs/psl2_f7_shared/seed0/expanded/metrics.jsonl"
+        "results/psl2_f7_shared/curve_measurements.csv",
+        "results/psl2_f7/report_runs/m64_d32_1m_seed0/prediction_measurements.csv",
+        "results/psl2_f7/report_runs/goal_expand_m128_d64_20k_seed17/prediction_measurements.csv",
+        "results/psl2_f7/report_runs/expanded_m128_d64_continue_100k_seed17/prediction_measurements.csv"
       ],
-      "verification": "matched figure provenance",
-      "note": "Shared numeric histories remain local only; separate histories are inside committed zip."
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
+      "note": ""
     },
     {
       "id": "F3-D59-S5shared",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 and alternate S5 shared class-error trajectories",
-      "artifacts": [],
-      "verification": "weights, numeric measurements and plotting source not located",
+      "artifacts": [
+        "reports/source_evidence/measurements.json",
+        "reports/source_evidence/independent_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "F3-PSL",
-      "status": "release-linked",
+      "status": "in-repo",
       "claim": "Separate0/19 expansion and base1 coefficient trajectories",
       "artifacts": [
-        "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23"
+        "reports/source_evidence/psl2-expansion-0-19.csv",
+        "reports/repsnn_experimental_diagnostics.json",
+        "results/psl2_f7/report_runs/verification.json"
       ],
-      "verification": "linked release advertises intermediate checkpoints; contents not checked",
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     },
     {
       "id": "F4",
-      "status": "missing",
+      "status": "in-repo",
       "claim": "D59 separate226 logged perfect steps and checkpoint class errors",
-      "artifacts": [],
-      "verification": "no matching history or checkpoints located",
+      "artifacts": [
+        "reports/source_evidence/d59-separate-heldout-accuracy.csv",
+        "reports/source_evidence/measurements.json",
+        "reports/source_evidence/independent_verification.json"
+      ],
+      "verification": "Matching numeric evidence; see independent source-weight and displayed-value verifications.",
       "note": ""
     }
   ],
-  "independent_frozen_weight_checks": {
+  "independent_verifications": [
+    "reports/source_evidence/independent_verification.json",
+    "results/psl2_f7/report_runs/verification.json",
+    "results/psl2_f7/report_runs/class_diagnostic_verification.json",
+    "reports/report_value_verification.json"
+  ],
+  "previous_independent_frozen_weight_checks": {
     "repo_head": "06a999816ccc5c1d7addde3e1fb632f0a522fced",
     "source_pdf": {
       "filename": "repsnn-experimental-report(1).pdf",
@@ -518,35 +576,61 @@
       "results/psl2_f7_shared/expanded/final_mlp_weights.npz": "1ad460e8ef298829292d269ee3b2491f74bde2eb515ed53edd2b26dfff55416e"
     }
   },
-  "cleanup": {
-    "performed": [],
-    "preserve": [
-      "All tracked code/results and the source PDF",
-      "runs/c113: full numeric histories and intermediate optimizer checkpoints",
-      "runs/s5: numeric history and intermediate optimizer checkpoints",
-      "runs/s5_embedding_comparison: shared final/intermediate weights and histories have no complete committed model archive",
-      "runs/psl2_f7_shared/seed0: numeric trajectories, 1.02M milestone weights, source snapshots and Adam states are local-only",
-      "Any D59 and alternate S5 shared data once located",
-      "Any original release package and manifest until checksum verification"
-    ],
-    "conditional_regenerable_candidates": [
-      "runs/psl2_f7_reference exact extraction of committed zip, after manifest comparison and separation of added analyses",
-      "Audit PDF renderings and generated temporary plots, after preserving source PDF and audit results",
-      "Interpreter caches with no unique research content"
-    ],
-    "reason": "D59 and alternate S5 shared run are unresolved; several PSL seed-sweep claims are release-linked only. The requested all-match condition is not met, so retain all old data."
-  },
-  "editorial_findings": [
-    "Opening sentence saying the same learned lookup table is used for separate and shared models is inconsistent with separate operand tables.",
-    "Table2 final expanded row has unresolved architecture identities: possible mislabel of published separate routes or additional shared runs with missing artifacts.",
-    "Direct fresh-large failure is an observed seed-specific result; base seed1 small already reaches99.82%, so broad failure-probability language exceeds these runs.",
-    "The Table3 nonclass-is-always-huge sentence has the explicit cyclic exception with zero nonclass residual.",
-    "New class residuals use a class-projection denominator and training-fitted coefficient mean; old relative_residual CSV fields are different quantities."
+  "source_archives": [
+    {
+      "release": "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/repsnn-d59-s5-evidence-2026-11-24",
+      "sha256": "5e62162548adec88761af526569c990dc3cad671bfe73d0b669447080ecc1ad1",
+      "manifest_entries_verified": 273
+    },
+    {
+      "release": "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23",
+      "sha256": "73ef7b546fe0ae7cfc439f84f86253a15dca1ebb3979a93506ac2f4e5f2dc2a7",
+      "manifest_entries_verified": 1477
+    }
   ],
-  "reference_release": "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/psl2-f7-seed-sweep-2026-11-23",
-  "committed_zip_sha256": "0ed945b373e0989c3856d9523bddf7860ba237cba3bd36646235157e774a2040",
-  "user_clarification": {
+  "cleanup": {
+    "preserved_in_main": [
+      "C113 separate",
+      "D59 separate/shared",
+      "S5 separate and shared crossing116700",
+      "Reported PSL2(F7) separate/shared routes and required parent stages",
+      "Borel PSL3(F3), explicitly retained by user option2",
+      "Relevant source code and provenance"
+    ],
+    "archived_out_of_main": [
+      "C5 data",
+      "Old S5 embedding comparison and comparison-only runner",
+      "Unreferenced PSL2 pilots, bias/weight-decay/d-only ablations and structured matrix-product experiment",
+      "Original mixed PSL2 zip and superseded mixed-experiment documents"
+    ],
+    "archive_branch": "archive/pre-report-cleanup-2026-11-24",
+    "archive_commit": "56caa754b90a37993bbaa99bbd4199aff904613d",
+    "local_archive_relative_to_workspace": "final_project_archives/2026-11-24/",
+    "git_history_rewritten": false,
+    "ignored_local_runs_deleted": false
+  },
+  "remaining_pdf_corrections": [
+    {
+      "item": "Table2 final expanded row",
+      "issue": "Shared0/17 exists; sources for the additional1/17,0/18,0/19 models are separate.",
+      "proposed_resolution": "List shared0/17 separately and the four separate expansion routes separately, unless additional genuine shared model sources are supplied."
+    },
+    {
+      "item": "Opening lookup-table sentence",
+      "issue": "Separate architectures learn independent operand embeddings; both architectures can share the same labeled multiplication table."
+    },
+    {
+      "item": "Broad fresh-training failure claim",
+      "issue": "Qualify by architecture/seed; base1 small reaches99.82% validation."
+    },
+    {
+      "item": "Always-large nonclass claim",
+      "issue": "C113 is the zero-nonclass exception."
+    }
+  ],
+  "user_scope_confirmation": {
     "date": "2026-11-24",
-    "summary": "The user stated that an unlocated experiment may have been run externally by a group member's friend; treat unlocated material as absent from the current repository rather than continuing to search."
+    "answer": "2",
+    "meaning": "Keep Borel; archive/remove other unreferenced experiments."
   }
 }

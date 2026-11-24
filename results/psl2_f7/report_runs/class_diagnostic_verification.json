@@ -1,0 +1,125 @@
+{
+  "method": "Independent CPU NumPy float64 native direct-concatenation logits and direct conjugacy-class averaging; no character table or archive analysis code.",
+  "alignment": "z = gh x^-1; candidate x = z^-1 gh; per-pair output mean subtracted.",
+  "class_error_target": "Mean of training-pair class projections, fitted on training pairs only.",
+  "tolerance": 1e-09,
+  "all_match_publisher_diagnostics": true,
+  "maximum_absolute_error": 2.6645352591003757e-15,
+  "table_3_separate_endpoints_verified": [
+    "expanded_m128_d64_continue_100k_seed17",
+    "base0_exp18_continued",
+    "base0_exp19_continued",
+    "base1_exp17_continued",
+    "base1_full"
+  ],
+  "runs": [
+    {
+      "run": "base0_exp18_continued",
+      "step": 1120000,
+      "nonclass_relative_total": 0.8489525009071558,
+      "shared_relative_class": 0.09606881037425131,
+      "reference_nonclass_relative_total": 0.848952500907156,
+      "reference_shared_relative_class": 0.09606881037425058,
+      "maximum_absolute_error": 7.355227538141662e-16
+    },
+    {
+      "run": "base0_exp18_expanded",
+      "step": 1020000,
+      "nonclass_relative_total": 0.8807436638352193,
+      "shared_relative_class": 0.14058168448606165,
+      "reference_nonclass_relative_total": 0.8807436638352195,
+      "reference_shared_relative_class": 0.1405816844860619,
+      "maximum_absolute_error": 2.498001805406602e-16
+    },
+    {
+      "run": "base0_exp19_continued",
+      "step": 1120000,
+      "nonclass_relative_total": 0.8123084591242775,
+      "shared_relative_class": 0.045633592132272305,
+      "reference_nonclass_relative_total": 0.8123084591242776,
+      "reference_shared_relative_class": 0.04563359213227201,
+      "maximum_absolute_error": 2.914335439641036e-16
+    },
+    {
+      "run": "base0_exp19_expanded",
+      "step": 1020000,
+      "nonclass_relative_total": 0.8672485248105759,
+      "shared_relative_class": 0.12491654971013806,
+      "reference_nonclass_relative_total": 0.8672485248105759,
+      "reference_shared_relative_class": 0.12491654971013877,
+      "maximum_absolute_error": 7.077671781985373e-16
+    },
+    {
+      "run": "base1_exp17_continued",
+      "step": 1120000,
+      "nonclass_relative_total": 0.7822695011782654,
+      "shared_relative_class": 0.04452404915525633,
+      "reference_nonclass_relative_total": 0.7822695011782657,
+      "reference_shared_relative_class": 0.044524049155256276,
+      "maximum_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run": "base1_exp17_expanded",
+      "step": 1020000,
+      "nonclass_relative_total": 0.7829900418464217,
+      "shared_relative_class": 0.04641250591341538,
+      "reference_nonclass_relative_total": 0.7829900418464216,
+      "reference_shared_relative_class": 0.046412505913415565,
+      "maximum_absolute_error": 1.8735013540549517e-16
+    },
+    {
+      "run": "base1_first100k",
+      "step": 100000,
+      "nonclass_relative_total": 0.8672731854533933,
+      "shared_relative_class": 0.12463214832828809,
+      "reference_nonclass_relative_total": 0.8672731854533936,
+      "reference_shared_relative_class": 0.12463214832828809,
+      "maximum_absolute_error": 3.3306690738754696e-16
+    },
+    {
+      "run": "base1_full",
+      "step": 1000000,
+      "nonclass_relative_total": 0.8482324338506261,
+      "shared_relative_class": 0.09955495937353866,
+      "reference_nonclass_relative_total": 0.8482324338506262,
+      "reference_shared_relative_class": 0.09955495937353893,
+      "maximum_absolute_error": 2.7755575615628914e-16
+    },
+    {
+      "run": "expanded_m128_d64_continue_100k_seed17",
+      "step": 1120000,
+      "nonclass_relative_total": 0.8521168051229617,
+      "shared_relative_class": 0.10529363458221866,
+      "reference_nonclass_relative_total": 0.8521168051229615,
+      "reference_shared_relative_class": 0.1052936345822186,
+      "maximum_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "run": "fresh_m128_d64_1200k_seed17",
+      "step": 1200000,
+      "nonclass_relative_total": 0.9851648497866091,
+      "shared_relative_class": 1.5152290164806201,
+      "reference_nonclass_relative_total": 0.9851648497866091,
+      "reference_shared_relative_class": 1.5152290164806175,
+      "maximum_absolute_error": 2.6645352591003757e-15
+    },
+    {
+      "run": "goal_expand_m128_d64_20k_seed17",
+      "step": 1020000,
+      "nonclass_relative_total": 0.8821648512713545,
+      "shared_relative_class": 0.1417788894110216,
+      "reference_nonclass_relative_total": 0.8821648512713546,
+      "reference_shared_relative_class": 0.14177888941102165,
+      "maximum_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "run": "m64_d32_1m_seed0",
+      "step": 1000000,
+      "nonclass_relative_total": 0.9678340463648326,
+      "shared_relative_class": 0.27794964276525663,
+      "reference_nonclass_relative_total": 0.9678340463648326,
+      "reference_shared_relative_class": 0.27794964276525674,
+      "maximum_absolute_error": 1.1102230246251565e-16
+    }
+  ]
+}

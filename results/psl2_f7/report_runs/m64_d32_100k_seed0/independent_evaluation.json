@@ -1,0 +1,19 @@
+{
+  "step": 100000,
+  "device": "cpu",
+  "dtype": "float64",
+  "method": "NumPy CPU float64 native operand projections; independently confirmed by the portable direct-concatenation verifier.",
+  "train": {
+    "correct": 3916,
+    "count": 11290,
+    "accuracy": 0.34685562444641277,
+    "loss": 2.7042810713091447
+  },
+  "validation": {
+    "correct": 13,
+    "count": 2822,
+    "accuracy": 0.004606661941885188,
+    "loss": 9.006355324741742
+  },
+  "reserved_test_evaluated": false
+}

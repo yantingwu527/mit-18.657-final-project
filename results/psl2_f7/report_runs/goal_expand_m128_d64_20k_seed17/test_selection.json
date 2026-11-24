@@ -1,0 +1,13 @@
+{
+  "selected_utc": "2026-11-15T09:29:04.470476+00:00",
+  "step": 1020000,
+  "adaptation_step": 20000,
+  "selection_rule": "best validation accuracy, then lowest validation cross-entropy, over the completed trial",
+  "selected_validation": {
+    "loss": 0.0016280735144391656,
+    "accuracy": 0.9996456503868103
+  },
+  "checkpoint_sha256": "b6d15534d60ad0cbcfba75b8a1f099e1397e7cdd78247db84cb636246828d819",
+  "this_candidate_test_evaluated_at_selection": false,
+  "dataset_sha256": "cf29e6c4e897a4e78209e7014e69aa11b36d1f8d217f9b8770d3a98cd63fb5b2"
+}

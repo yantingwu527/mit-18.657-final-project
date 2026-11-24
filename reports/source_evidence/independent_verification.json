@@ -1,0 +1,686 @@
+{
+  "source_release": "https://github.com/yantingwu527/mit-18.657-final-project/releases/tag/repsnn-d59-s5-evidence-2026-11-24",
+  "archive_sha256": "5e62162548adec88761af526569c990dc3cad671bfe73d0b669447080ecc1ad1",
+  "archive_file_checked": true,
+  "source_pdf_sha256": "253da01ace41c20867f160d6042ee19a19b2d9eb7db4ff1d18797a0ce9d0a410",
+  "manifest_entries_verified": 273,
+  "archive_safe_paths_no_symlinks": true,
+  "runs": {
+    "D59 separate": {
+      "relative_path": "d59/separate-seed2",
+      "config": {
+        "order": 118,
+        "embedding_dim": 256,
+        "hidden_dim": 128,
+        "seed": 2,
+        "label_seed": 4,
+        "split_seed": 5,
+        "train_count": 4177,
+        "heldout_count": 9747
+      },
+      "all_checkpoint_weights_loaded_safely": 57,
+      "max_diag_difference": 1.3100631690576847e-14,
+      "first_train99": 500,
+      "first_heldout99": 22000,
+      "metrics_rows": 257,
+      "final": {
+        "train_correct": 4177,
+        "train_count": 4177,
+        "train_loss": 1.4397392177683305e-06,
+        "eval_correct": 9747,
+        "eval_count": 9747,
+        "eval_loss": 6.333509724454869e-06,
+        "nonclass_relative_total": 0.7058704799860481,
+        "shared_relative_class": 0.12415541826410126,
+        "train_logit_rms": 6.276055086321032,
+        "eval_logit_rms": 6.222205408856971,
+        "scores": {
+          "sign": 0.0006714255568265554,
+          "rho_1": 0.0014303986755560515,
+          "rho_2": 0.0014626716466179049,
+          "rho_3": 0.0016065376935428392,
+          "rho_4": 0.18396844862509187,
+          "rho_5": 0.0015834176097544357,
+          "rho_6": 0.001618210257823028,
+          "rho_7": 0.01273136172886653,
+          "rho_8": 0.18355646779999904,
+          "rho_9": 0.0012514210795136068,
+          "rho_10": 0.3095750809299201,
+          "rho_11": 0.0018899416085611188,
+          "rho_12": 0.0013460043351695302,
+          "rho_13": 0.3354297449891621,
+          "rho_14": 0.330475616318829,
+          "rho_15": 0.0016796686311685819,
+          "rho_16": 0.010438072901300785,
+          "rho_17": 0.003270104189803577,
+          "rho_18": 0.0015007394492608604,
+          "rho_19": 0.0014786267019632766,
+          "rho_20": 0.01823046139063541,
+          "rho_21": 0.22087974130917515,
+          "rho_22": 0.0013742243245698162,
+          "rho_23": 0.0013267528940402364,
+          "rho_24": 0.00156477279842987,
+          "rho_25": 0.0015772956837664589,
+          "rho_26": 0.2673216846705433,
+          "rho_27": 0.0013283431590569493,
+          "rho_28": 0.01860972634536094,
+          "rho_29": 0.0016851234070445792
+        }
+      },
+      "extractions": {
+        "raw_left": {
+          "rank_initial": 18,
+          "rank_corrected": 14,
+          "eta_initial": 0.9901555471275799,
+          "eta_corrected": 0.9844674337008809,
+          "projector_distance": 0.35659809573186474,
+          "block_dimensions": {
+            "rho_4": 2,
+            "rho_8": 2,
+            "rho_10": 2,
+            "rho_13": 2,
+            "rho_14": 2,
+            "rho_21": 2,
+            "rho_26": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.1086244689504383e-15,
+          "constituents": [
+            "rho_4",
+            "rho_8",
+            "rho_10",
+            "rho_13",
+            "rho_14",
+            "rho_21",
+            "rho_26"
+          ],
+          "cutoff_interval": [
+            0.01860972634536094,
+            0.18355646779999904
+          ]
+        },
+        "raw_right": {
+          "rank_initial": 18,
+          "rank_corrected": 14,
+          "eta_initial": 0.9900684248550569,
+          "eta_corrected": 0.9844088843899983,
+          "projector_distance": 0.3585332849455373,
+          "block_dimensions": {
+            "rho_4": 2,
+            "rho_8": 2,
+            "rho_10": 2,
+            "rho_13": 2,
+            "rho_14": 2,
+            "rho_21": 2,
+            "rho_26": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.1086244689504383e-15,
+          "constituents": [
+            "rho_4",
+            "rho_8",
+            "rho_10",
+            "rho_13",
+            "rho_14",
+            "rho_21",
+            "rho_26"
+          ],
+          "cutoff_interval": [
+            0.01860972634536094,
+            0.18355646779999904
+          ]
+        },
+        "effective_left": {
+          "rank_initial": 14,
+          "rank_corrected": 14,
+          "eta_initial": 0.999935345323237,
+          "eta_corrected": 0.9975598225783999,
+          "projector_distance": 0.05235574171697351,
+          "block_dimensions": {
+            "rho_4": 2,
+            "rho_8": 2,
+            "rho_10": 2,
+            "rho_13": 2,
+            "rho_14": 2,
+            "rho_21": 2,
+            "rho_26": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.552713678800501e-15,
+          "constituents": [
+            "rho_4",
+            "rho_8",
+            "rho_10",
+            "rho_13",
+            "rho_14",
+            "rho_21",
+            "rho_26"
+          ],
+          "cutoff_interval": [
+            0.01860972634536094,
+            0.18355646779999904
+          ]
+        },
+        "effective_right": {
+          "rank_initial": 14,
+          "rank_corrected": 14,
+          "eta_initial": 0.999991026040846,
+          "eta_corrected": 0.9964259089989688,
+          "projector_distance": 0.06434900136791034,
+          "block_dimensions": {
+            "rho_4": 2,
+            "rho_8": 2,
+            "rho_10": 2,
+            "rho_13": 2,
+            "rho_14": 2,
+            "rho_21": 2,
+            "rho_26": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.6645352591003757e-15,
+          "constituents": [
+            "rho_4",
+            "rho_8",
+            "rho_10",
+            "rho_13",
+            "rho_14",
+            "rho_21",
+            "rho_26"
+          ],
+          "cutoff_interval": [
+            0.01860972634536094,
+            0.18355646779999904
+          ]
+        },
+        "output": {
+          "rank_initial": 36,
+          "rank_corrected": 32,
+          "eta_initial": 0.9907960477512537,
+          "eta_corrected": 0.9648095897804374,
+          "projector_distance": 0.30441123852241175,
+          "block_dimensions": {
+            "rho_4": 4,
+            "rho_8": 4,
+            "rho_10": 4,
+            "rho_13": 4,
+            "rho_14": 4,
+            "rho_20": 4,
+            "rho_21": 4,
+            "rho_26": 4
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.774758283725532e-15,
+          "constituents": [
+            "rho_4",
+            "rho_8",
+            "rho_10",
+            "rho_13",
+            "rho_14",
+            "rho_20",
+            "rho_21",
+            "rho_26"
+          ],
+          "cutoff_interval": null
+        }
+      },
+      "pdf_tables_1_3_4_5_7_match_displayed_precision": true
+    },
+    "D59 shared": {
+      "relative_path": "d59/shared-seed2",
+      "config": {
+        "order": 118,
+        "embedding_dim": 256,
+        "hidden_dim": 128,
+        "seed": 2,
+        "label_seed": 4,
+        "split_seed": 5,
+        "train_count": 4177,
+        "heldout_count": 9747
+      },
+      "all_checkpoint_weights_loaded_safely": 57,
+      "max_diag_difference": 1.6653345369377348e-14,
+      "first_train99": 500,
+      "first_heldout99": 23000,
+      "metrics_rows": 257,
+      "final": {
+        "train_correct": 4177,
+        "train_count": 4177,
+        "train_loss": 1.2870984587389575e-06,
+        "eval_correct": 9747,
+        "eval_count": 9747,
+        "eval_loss": 9.671351801821291e-06,
+        "nonclass_relative_total": 0.6457818055053093,
+        "shared_relative_class": 0.14493078989618532,
+        "train_logit_rms": 5.683985384131121,
+        "eval_logit_rms": 5.6194552994625795,
+        "scores": {
+          "sign": 0.2299348689295475,
+          "rho_1": 0.002629324410253245,
+          "rho_2": 0.33401892424978946,
+          "rho_3": 0.002548407593293129,
+          "rho_4": 0.007879639553754593,
+          "rho_5": 0.002805438830600215,
+          "rho_6": 0.23574657219283615,
+          "rho_7": 0.0026091081961260214,
+          "rho_8": 0.0024239593141554073,
+          "rho_9": 0.28080714995670847,
+          "rho_10": 0.0029616966811511296,
+          "rho_11": 0.002104794331490822,
+          "rho_12": 0.004658097000086101,
+          "rho_13": 0.0028398177673866374,
+          "rho_14": 0.23218507714806236,
+          "rho_15": 0.008971117615838397,
+          "rho_16": 0.002305111725186776,
+          "rho_17": 0.3264869269278477,
+          "rho_18": 0.3061815308340804,
+          "rho_19": 0.0022403514766241844,
+          "rho_20": 0.0019591070212919594,
+          "rho_21": 0.002802111638722935,
+          "rho_22": 0.17518615825144854,
+          "rho_23": 0.01718775068481608,
+          "rho_24": 0.0019948038214997617,
+          "rho_25": 0.01940497545676751,
+          "rho_26": 0.0019399111898024462,
+          "rho_27": 0.0026200081280939483,
+          "rho_28": 0.003752703916870752,
+          "rho_29": 0.0024064182106836125
+        }
+      },
+      "extractions": {
+        "raw_shared": {
+          "rank_initial": 22,
+          "rank_corrected": 29,
+          "eta_initial": 0.9903504301471934,
+          "eta_corrected": 0.9889895745420325,
+          "projector_distance": 0.373419896622382,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 4,
+            "rho_6": 4,
+            "rho_9": 4,
+            "rho_14": 4,
+            "rho_17": 4,
+            "rho_18": 4,
+            "rho_22": 4
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 4.218847493575595e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22"
+          ],
+          "cutoff_interval": [
+            0.01940497545676751,
+            0.17518615825144854
+          ]
+        },
+        "raw_shared_left": {
+          "rank_initial": 22,
+          "rank_corrected": 15,
+          "eta_initial": 0.9903504301471934,
+          "eta_corrected": 0.715707090542051,
+          "projector_distance": 0.4368860236445246,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 2,
+            "rho_6": 2,
+            "rho_9": 2,
+            "rho_14": 2,
+            "rho_17": 2,
+            "rho_18": 2,
+            "rho_22": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.4416913763379853e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22"
+          ],
+          "cutoff_interval": [
+            0.01940497545676751,
+            0.17518615825144854
+          ]
+        },
+        "raw_shared_right": {
+          "rank_initial": 22,
+          "rank_corrected": 15,
+          "eta_initial": 0.9903504301471934,
+          "eta_corrected": 0.7170405436387024,
+          "projector_distance": 0.43733024900213163,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 2,
+            "rho_6": 2,
+            "rho_9": 2,
+            "rho_14": 2,
+            "rho_17": 2,
+            "rho_18": 2,
+            "rho_22": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.7755575615628914e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22"
+          ],
+          "cutoff_interval": [
+            0.01940497545676751,
+            0.17518615825144854
+          ]
+        },
+        "effective_left": {
+          "rank_initial": 21,
+          "rank_corrected": 15,
+          "eta_initial": 0.9933587127882793,
+          "eta_corrected": 0.9190213918331431,
+          "projector_distance": 0.41037968242289674,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 2,
+            "rho_6": 2,
+            "rho_9": 2,
+            "rho_14": 2,
+            "rho_17": 2,
+            "rho_18": 2,
+            "rho_22": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.886579864025407e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22"
+          ],
+          "cutoff_interval": [
+            0.01940497545676751,
+            0.17518615825144854
+          ]
+        },
+        "effective_right": {
+          "rank_initial": 21,
+          "rank_corrected": 15,
+          "eta_initial": 0.9940997396897097,
+          "eta_corrected": 0.920227953613722,
+          "projector_distance": 0.4108924511189647,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 2,
+            "rho_6": 2,
+            "rho_9": 2,
+            "rho_14": 2,
+            "rho_17": 2,
+            "rho_18": 2,
+            "rho_22": 2
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.886579864025407e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22"
+          ],
+          "cutoff_interval": [
+            0.01940497545676751,
+            0.17518615825144854
+          ]
+        },
+        "output": {
+          "rank_initial": 41,
+          "rank_corrected": 37,
+          "eta_initial": 0.9908191389210164,
+          "eta_corrected": 0.9769652042664384,
+          "projector_distance": 0.3040500548746144,
+          "block_dimensions": {
+            "sign": 1,
+            "rho_2": 4,
+            "rho_6": 4,
+            "rho_9": 4,
+            "rho_14": 4,
+            "rho_17": 4,
+            "rho_18": 4,
+            "rho_22": 4,
+            "rho_23": 4,
+            "rho_25": 4
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.9968028886505635e-15,
+          "constituents": [
+            "sign",
+            "rho_2",
+            "rho_6",
+            "rho_9",
+            "rho_14",
+            "rho_17",
+            "rho_18",
+            "rho_22",
+            "rho_23",
+            "rho_25"
+          ],
+          "cutoff_interval": [
+            0.008971117615838397,
+            0.01718775068481608
+          ]
+        }
+      },
+      "pdf_tables_1_3_4_5_7_match_displayed_precision": true
+    },
+    "S5 shared": {
+      "relative_path": "s5/shared-seed2-crossing-116700",
+      "config": {
+        "order": 120,
+        "embedding_dim": 256,
+        "hidden_dim": 128,
+        "seed": 2,
+        "label_seed": 4,
+        "split_seed": 5,
+        "train_count": 5760,
+        "heldout_count": 8640
+      },
+      "all_checkpoint_weights_loaded_safely": 57,
+      "max_diag_difference": 1.1546319456101628e-14,
+      "first_train99": 400,
+      "first_heldout99": 116700,
+      "metrics_rows": 2505,
+      "final": {
+        "train_correct": 5760,
+        "train_count": 5760,
+        "train_loss": 1.3659829906741292e-06,
+        "eval_correct": 8640,
+        "eval_count": 8640,
+        "eval_loss": 2.880188866543559e-06,
+        "nonclass_relative_total": 0.21486970791579194,
+        "shared_relative_class": 0.026939978841822903,
+        "train_logit_rms": 6.700705462956289,
+        "eval_logit_rms": 6.688332131227047,
+        "scores": {
+          "sign": 0.4989783878930374,
+          "standard": 0.8395040773273829,
+          "standard_sign": 0.0014047815717670956,
+          "5d": 0.0031142668239449688,
+          "5d_sign": 0.0021647791365853185,
+          "6d": 0.0023246554628161093
+        }
+      },
+      "extractions": {
+        "raw_shared": {
+          "rank_initial": 31,
+          "rank_corrected": 17,
+          "eta_initial": 0.9901048426958952,
+          "eta_corrected": 0.9852647642687442,
+          "projector_distance": 0.5400620996246623,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.3306690738754696e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        },
+        "raw_shared_left": {
+          "rank_initial": 31,
+          "rank_corrected": 17,
+          "eta_initial": 0.9901048426958952,
+          "eta_corrected": 0.9852647642687438,
+          "projector_distance": 0.5400620996246623,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.7755575615628914e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        },
+        "raw_shared_right": {
+          "rank_initial": 31,
+          "rank_corrected": 17,
+          "eta_initial": 0.9901048426958952,
+          "eta_corrected": 0.9852647642687438,
+          "projector_distance": 0.5400620996246623,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 4.6629367034256575e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        },
+        "effective_left": {
+          "rank_initial": 17,
+          "rank_corrected": 17,
+          "eta_initial": 0.9999995675167657,
+          "eta_corrected": 0.9999994821221008,
+          "projector_distance": 0.00036960654859147674,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.4424906541753444e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        },
+        "effective_right": {
+          "rank_initial": 17,
+          "rank_corrected": 17,
+          "eta_initial": 0.9999995691885142,
+          "eta_corrected": 0.9999994772598807,
+          "projector_distance": 0.00039882727175225127,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 3.1086244689504383e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        },
+        "output": {
+          "rank_initial": 17,
+          "rank_corrected": 17,
+          "eta_initial": 0.9914497449192775,
+          "eta_corrected": 0.9909847444310413,
+          "projector_distance": 0.02184552054510437,
+          "block_dimensions": {
+            "sign": 1,
+            "standard": 16
+          },
+          "kernel_size": 1,
+          "group_law_max_abs": 2.7755575615628914e-15,
+          "constituents": [
+            "sign",
+            "standard"
+          ],
+          "cutoff_interval": [
+            0.0031142668239449688,
+            0.4989783878930374
+          ]
+        }
+      },
+      "pdf_tables_1_3_4_5_7_match_displayed_precision": true
+    }
+  },
+  "measurement_checkpoints_verified": 171,
+  "remaining_report_mismatches": [
+    {
+      "item": "Table2 last expanded row",
+      "issue": "PDF labels 0/17,1/17,0/18,0/19 as Shared. Evidence provides only shared0/17; the other published routes are Separate. Evidence README explicitly says it does not identify additional shared PSL2 runs.",
+      "required_resolution": "Correct PDF architecture row labels, or supply actual missing shared runs; do not invent shared evidence."
+    }
+  ],
+  "figure4": {
+    "perfect_plateau_rows": 226,
+    "class_error": {
+      "250000": 0.1241554182641001,
+      "25000": 0.21427845971099327,
+      "50000": 0.12383356181379736
+    },
+    "matches_pdf_class_readings_to_2_decimals": true
+  },
+  "release_readme_extra_shared_psl_runs": false,
+  "figure3_s5_text_match": {
+    "100000_class_percent": 52.5,
+    "150000_class_percent": 2.96
+  },
+  "verification_script": "reports/verify_source_evidence.py"
+}

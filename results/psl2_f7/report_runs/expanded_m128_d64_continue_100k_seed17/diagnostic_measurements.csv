@@ -1,0 +1,2 @@
+step,endpoint,source_checkpoint_sha256,train_correct,eval_correct,train_loss,eval_loss,nonclass_relative_total,shared_relative_class,train_logit_rms
+1120000,True,2d713453b5fac1bfa9e8d640cb6da07438d9b2de995e62fd6287e780d0e80280,11290,2822,5.298387142908108e-06,0.00021258407954031862,0.8521168051229615,0.1052936345822186,6.725959580452337

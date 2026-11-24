@@ -1,0 +1,2 @@
+# Preserve published CSV bytes so source checksums survive across platforms.
+*.csv -text whitespace=cr-at-eol

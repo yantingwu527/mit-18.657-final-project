@@ -1,0 +1,117 @@
+{
+  "group": "D59",
+  "embedding": "shared",
+  "step": 250000,
+  "checkpoint_sha256": "80e466eb7c108460c0f540c444f9167735eb2606f8fca878abf57d93b9a6f7b7",
+  "analysis_source_sha256": "2fc2e957453604570e8f2866391d59ec02116fabb928fa8ad60f09bcd441016c",
+  "train_correct": 4177,
+  "train_count": 4177,
+  "heldout_correct": 9747,
+  "heldout_count": 9747,
+  "svd_energy_target": 0.99,
+  "averaged_projector_threshold": 0.5,
+  "features": {
+    "shared": {
+      "initial_rank": 22,
+      "initial_retained_energy": 0.9903504301471934,
+      "initial_translation_residual": {
+        "left": 0.40376566539801334,
+        "right": 0.4041684908270698
+      },
+      "corrections": {
+        "both": {
+          "rank": 29,
+          "retained_energy": 0.9889895745420333,
+          "normalized_projector_distance": 0.3734198966223821,
+          "threshold_gap": 0.2452070371585181,
+          "actions": {
+            "left": {
+              "multiplicities": {
+                "sign": 1,
+                "rho_2": 2,
+                "rho_6": 2,
+                "rho_9": 2,
+                "rho_14": 2,
+                "rho_17": 2,
+                "rho_18": 2,
+                "rho_22": 2
+              },
+              "kernel_element_labels": [
+                38
+              ],
+              "jointly_faithful": true,
+              "max_normalized_multiplication_defect": 1.6218952579243498e-15
+            },
+            "right": {
+              "multiplicities": {
+                "sign": 1,
+                "rho_2": 2,
+                "rho_6": 2,
+                "rho_9": 2,
+                "rho_14": 2,
+                "rho_17": 2,
+                "rho_18": 2,
+                "rho_22": 2
+              },
+              "kernel_element_labels": [
+                38
+              ],
+              "jointly_faithful": true,
+              "max_normalized_multiplication_defect": 1.6232504317853899e-15
+            }
+          }
+        },
+        "left": {
+          "rank": 15,
+          "retained_energy": 0.7157070905420505,
+          "normalized_projector_distance": 0.4368860236445246,
+          "threshold_gap": 0.0004441338421620755,
+          "actions": {
+            "left": {
+              "multiplicities": {
+                "sign": 1,
+                "rho_2": 1,
+                "rho_6": 1,
+                "rho_9": 1,
+                "rho_14": 1,
+                "rho_17": 1,
+                "rho_18": 1,
+                "rho_22": 1
+              },
+              "kernel_element_labels": [
+                38
+              ],
+              "jointly_faithful": true,
+              "max_normalized_multiplication_defect": 1.5399319589000532e-15
+            }
+          }
+        },
+        "right": {
+          "rank": 15,
+          "retained_energy": 0.7170405436387033,
+          "normalized_projector_distance": 0.4373302490021318,
+          "threshold_gap": 0.0004295332149844566,
+          "actions": {
+            "right": {
+              "multiplicities": {
+                "sign": 1,
+                "rho_2": 1,
+                "rho_6": 1,
+                "rho_9": 1,
+                "rho_14": 1,
+                "rho_17": 1,
+                "rho_18": 1,
+                "rho_22": 1
+              },
+              "kernel_element_labels": [
+                38
+              ],
+              "jointly_faithful": true,
+              "max_normalized_multiplication_defect": 1.4772210207707173e-15
+            }
+          }
+        }
+      }
+    }
+  }
+}

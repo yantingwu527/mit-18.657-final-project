@@ -1,0 +1,49 @@
+{
+  "step": 250000,
+  "checkpoint_sha256": "6196c0808cbbaaca884eb6e0746f54c9be16336157d428375abc13e8cb7d289d",
+  "source_sha256": {
+    "train.py": "aa9f0f66d47f8d6a80147fadcd7e36b10285d82cfde5e0da656410298ed76697",
+    "groups.py": "a94a4a87d441051d12607ae3cfc5b133ec18a858da0578ca12d8b46c042f87da",
+    "analyze.py": "2c45a387b224490ff65d07bb1307ba320a7edcf76b317564930e9bf1f9736190"
+  },
+  "svd_rank": 31,
+  "svd_retained_energy": 0.9901048426958942,
+  "corrections": {
+    "left_only": {
+      "rank": 17,
+      "normalized_projector_distance": 0.5400620996246623,
+      "frobenius_projector_distance": 3.7416599831689594,
+      "retained_energy": 0.9852647642687447,
+      "energy_loss_percentage_points": 0.4840078427149508,
+      "threshold_gap": 0.1603389663907116,
+      "left_multiplicities": {
+        "sign": 1,
+        "standard": 4
+      },
+      "left_kernel_labels": [
+        40
+      ],
+      "left_faithful": true,
+      "left_group_law_defect": 1.7937440408807556e-15
+    },
+    "two_sided": {
+      "rank": 17,
+      "normalized_projector_distance": 0.5400620996246625,
+      "frobenius_projector_distance": 3.74165998316896,
+      "retained_energy": 0.9852647642687439,
+      "energy_loss_percentage_points": 0.4840078427150285,
+      "threshold_gap": 0.2726225941272917,
+      "left_multiplicities": {
+        "sign": 1,
+        "standard": 4
+      },
+      "left_kernel_labels": [
+        40
+      ],
+      "left_faithful": true,
+      "left_group_law_defect": 1.2445106602745824e-15
+    }
+  },
+  "left_only_basis_outside_two_sided_norm": 6.709220617451043e-15,
+  "two_sided_basis_outside_left_only_norm": 7.746590810671408e-15
+}

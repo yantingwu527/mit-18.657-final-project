@@ -1,0 +1,43 @@
+{
+  "step": 1020000,
+  "adaptation_step": 20000,
+  "parameters": 59392,
+  "m": 128,
+  "d": 64,
+  "hidden_bias": false,
+  "extra_layer": false,
+  "device": "cpu",
+  "dtype": "float64",
+  "numpy_direct_and_torch_optimized_agree": true,
+  "dataset_sha256": "cf29e6c4e897a4e78209e7014e69aa11b36d1f8d217f9b8770d3a98cd63fb5b2",
+  "selection_record": "test_selection.json",
+  "checkpoint": "selected_for_test.pt",
+  "test_evaluated": true,
+  "accuracy_above_99_percent": true,
+  "metrics": {
+    "train": {
+      "correct": 11290,
+      "count": 11290,
+      "accuracy": 1.0,
+      "loss": 6.539002822323998e-06,
+      "minimum_correct_class_margin": 10.321521616258181,
+      "mean_correct_class_margin": 13.015980831628818
+    },
+    "validation": {
+      "correct": 2821,
+      "count": 2822,
+      "accuracy": 0.9996456413890857,
+      "loss": 0.0016280891511176222,
+      "minimum_correct_class_margin": -0.40155461382349955,
+      "mean_correct_class_margin": 10.456959059942928
+    },
+    "test": {
+      "correct": 14105,
+      "count": 14112,
+      "accuracy": 0.9995039682539683,
+      "loss": 0.0021267920381181724,
+      "minimum_correct_class_margin": -1.540675281071863,
+      "mean_correct_class_margin": 10.475094910499417
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "train.py",
+    "sha256": "fc72b9a04ba49304e5d98d989572f931b2c5c1dfd0a90e907cc46d699cffeeca",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/code/train.py"
+  },
+  {
+    "file": "finetune.py",
+    "sha256": "3f4a574b3a49df116057d712fe46add7fc17f2f03f441cc6be985978396ce93d",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/code/finetune.py"
+  },
+  {
+    "file": "group_data.py",
+    "sha256": "4f2bad3ce5da4f59ea6270fb390e6bf6fa378d9f9b6e389351a9c34c537f64e6",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/code/group_data.py"
+  },
+  {
+    "file": "training_diagnostics.py",
+    "sha256": "b970b48485cf269575712b9a0dbedcda28a0eb89bbade023caf52cca5a8b88ed",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/code/training_diagnostics.py"
+  },
+  {
+    "file": "requirements.lock",
+    "sha256": "2ad74d09fd9a76a20441b1b9ac7bbcd1040c7ff7568af97f9a2581f547de5f04",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/code/requirements.lock"
+  },
+  {
+    "file": "analyze_sweep.py",
+    "sha256": "e844e9a40e96d55735f639f943fd85674057d659f6f5d4cd2c76f163b4cd6e4f",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/releases/download/psl2-f7-seed-sweep-2026-11-23/psl2-f7-seed-sweep-results.tar.gz::psl2-f7-seed-sweep/analyze_sweep.py"
+  },
+  {
+    "file": "analyze_reference.py",
+    "sha256": "38c8616505fc229e1576071f01e8c71da5bf0589e1de3a84232a49a3a0e9c0c8",
+    "source": "https://github.com/yantingwu527/mit-18.657-final-project/releases/download/psl2-f7-seed-sweep-2026-11-23/psl2-f7-seed-sweep-results.tar.gz::mit-18.657-final-project-main/analyze.py"
+  }
+]

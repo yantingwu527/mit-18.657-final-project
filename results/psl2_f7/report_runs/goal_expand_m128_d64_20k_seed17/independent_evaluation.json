@@ -1,0 +1,26 @@
+{
+  "step": 1020000,
+  "device": "cpu",
+  "dtype": "float64",
+  "method": "NumPy CPU float64 native operand projections; independently confirmed by the portable direct-concatenation verifier.",
+  "train": {
+    "correct": 11290,
+    "count": 11290,
+    "accuracy": 1.0,
+    "loss": 6.5390028223830646e-06
+  },
+  "validation": {
+    "correct": 2821,
+    "count": 2822,
+    "accuracy": 0.9996456413890857,
+    "loss": 0.0016280891511176023
+  },
+  "reserved_test_evaluated": true,
+  "test": {
+    "correct": 14105,
+    "count": 14112,
+    "accuracy": 0.9995039682539683,
+    "loss": 0.00212679203811823
+  },
+  "selection": "Original archived validation-selected checkpoint at 1020000, identical to this final checkpoint."
+}

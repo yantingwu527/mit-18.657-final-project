@@ -1,0 +1,434 @@
+{
+  "run": "PSL m64_d32_1m_seed0",
+  "step": 1000000,
+  "endpoint": true,
+  "split": "validation",
+  "seeds": [
+    0,
+    2,
+    1
+  ],
+  "group": "PSL2F7",
+  "width": [
+    32,
+    64
+  ],
+  "shared": false,
+  "source": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/checkpoints/m64_d32_1m_seed0.pt",
+  "sha256": "02cca4559c6b2d38b81aae89d97424cfa1ffd93802c2647c2b11856aec2850f9",
+  "logits": {
+    "train_correct": 11290,
+    "train_count": 11290,
+    "eval_correct": 1977,
+    "eval_count": 2822,
+    "train_loss": 0.014748965058370084,
+    "eval_loss": 1.0838998079093098,
+    "train_logit_rms": 10.956826931267074,
+    "eval_logit_rms": 10.909126148457675,
+    "nonclass_relative_total": 0.9678340463648326,
+    "variation_relative_class": 0.268387973897787,
+    "mean_shift_relative_class": 0.07227654792790407,
+    "shared_relative_class": 0.27794964276525674,
+    "shared_relative_total": 0.9703570655014212,
+    "inverse_odd_relative_class": 0.06637875191939194,
+    "positive_ideal_relative_class": 0.277949646729738,
+    "shared_explained_total": 0.05840716543147062,
+    "variation_over_eval_mean": 0.2786099203441999,
+    "scores": {
+      "3+3bar": 0.0025166389369618712,
+      "6": 0.10031690049998648,
+      "7": 0.23346353289892624,
+      "8": 0.014826168505041478
+    },
+    "real_character_stats": {
+      "3+3bar": {
+        "train_mean": 0.02757437728077917,
+        "eval_mean": -0.021896596146645558,
+        "eval_mse": 0.032241063763454154,
+        "eval_mse_scaled": 0.000268559029556007
+      },
+      "6": {
+        "train_mean": 1.0991549170594912,
+        "eval_mean": 1.0126638124481941,
+        "eval_mse": 0.19681488377251222,
+        "eval_mse_scaled": 0.001639412848655382
+      },
+      "7": {
+        "train_mean": 2.5580195247357116,
+        "eval_mean": 2.441936973145359,
+        "eval_mse": 0.22965051365157035,
+        "eval_mse_scaled": 0.0019129244474003274
+      },
+      "8": {
+        "train_mean": 0.16244776236354216,
+        "eval_mean": 0.036162900157578746,
+        "eval_mse": 0.05071651117090456,
+        "eval_mse_scaled": 0.0004224543309877841
+      }
+    },
+    "support_at_cutoff": {
+      "0.005": [
+        "6",
+        "7",
+        "8"
+      ],
+      "0.01": [
+        "6",
+        "7",
+        "8"
+      ],
+      "0.05": [
+        "6",
+        "7"
+      ]
+    }
+  },
+  "embeddings": {
+    "raw_left": {
+      "rank_initial": 30,
+      "rank_uncapped": 30,
+      "rank_corrected": 13,
+      "eta_initial": 0.9923744884995569,
+      "eta_corrected": 0.4805362845165426,
+      "projector_distance": 0.7840801902202447,
+      "projector_distance_frobenius": 5.141557645492273,
+      "fraction_initial_span_lost": 0.7239269170320003,
+      "gap": 0.12200743925787438,
+      "top_eigenvalue": 0.6539220805550386,
+      "raw_left_residual": 0.8219977557568771,
+      "raw_right_residual": 0.8149667564850581,
+      "block_dimensions": {
+        "6": 6,
+        "7": 7
+      },
+      "signed_energy_change": 0.5118382039830143,
+      "null_distance_median": 0.9999999999999996,
+      "null_distance_min": 0.9999999999999989,
+      "left_law_max": 1.8724981630112248e-15,
+      "left_kernel_size": 1
+    },
+    "raw_right": {
+      "rank_initial": 30,
+      "rank_uncapped": 30,
+      "rank_corrected": 20,
+      "eta_initial": 0.9915413731837542,
+      "eta_corrected": 0.6964317343395954,
+      "projector_distance": 0.6871371151337557,
+      "projector_distance_frobenius": 4.858793137160402,
+      "fraction_initial_span_lost": 0.5601311791619504,
+      "gap": 0.050668164250835646,
+      "top_eigenvalue": 0.7870775363918091,
+      "raw_left_residual": 0.8528578204275824,
+      "raw_right_residual": 0.778034807290842,
+      "block_dimensions": {
+        "6": 6,
+        "7": 14
+      },
+      "signed_energy_change": 0.29510963884415886,
+      "null_distance_median": 1.0000000000000002,
+      "null_distance_min": 0.9999999999999999,
+      "right_law_max": 1.840778067512068e-15,
+      "right_kernel_size": 1
+    },
+    "effective_left": {
+      "rank_initial": 21,
+      "rank_uncapped": 21,
+      "rank_corrected": 13,
+      "eta_initial": 0.9911054412317636,
+      "eta_corrected": 0.5488893500462788,
+      "projector_distance": 0.7418800386397003,
+      "projector_distance_frobenius": 4.325866817054066,
+      "fraction_initial_span_lost": 0.6360267552116541,
+      "gap": 0.07803718466374931,
+      "top_eigenvalue": 0.5995296413181707,
+      "raw_left_residual": 0.8186231594369899,
+      "raw_right_residual": 0.8378536446963603,
+      "block_dimensions": {
+        "6": 6,
+        "7": 7
+      },
+      "signed_energy_change": 0.44221609118548477,
+      "null_distance_median": 1.0,
+      "null_distance_min": 0.9999999999999992,
+      "left_law_max": 1.705130504815158e-15,
+      "left_kernel_size": 1
+    },
+    "effective_right": {
+      "rank_initial": 23,
+      "rank_uncapped": 23,
+      "rank_corrected": 20,
+      "eta_initial": 0.9915686513424847,
+      "eta_corrected": 0.8373448874036301,
+      "projector_distance": 0.6431764735285154,
+      "projector_distance_frobenius": 4.217590185440592,
+      "fraction_initial_span_lost": 0.4519144993983654,
+      "gap": 0.014643445145159695,
+      "top_eigenvalue": 0.7649074457517582,
+      "raw_left_residual": 0.8658574762568033,
+      "raw_right_residual": 0.7591341445494681,
+      "block_dimensions": {
+        "6": 6,
+        "7": 14
+      },
+      "signed_energy_change": 0.15422376393885462,
+      "null_distance_median": 1.0000000000000004,
+      "null_distance_min": 0.9999999999999994,
+      "right_law_max": 1.6124959542846653e-15,
+      "right_kernel_size": 1
+    },
+    "output": {
+      "rank_initial": 37,
+      "rank_uncapped": 37,
+      "rank_corrected": 0,
+      "eta_initial": 0.9913433092297376,
+      "eta_corrected": 0.0,
+      "projector_distance": 1.0,
+      "projector_distance_frobenius": 6.082762530298219,
+      "fraction_initial_span_lost": 0.9999999999999998,
+      "gap": 0.08608511980651268,
+      "top_eigenvalue": 0.4139148801934873,
+      "raw_left_residual": 0.7948724865038195,
+      "raw_right_residual": 0.6974065144321441,
+      "block_dimensions": {},
+      "signed_energy_change": 0.9913433092297376,
+      "null_distance_median": 1.0000000000000002,
+      "null_distance_min": 0.9999999999999999,
+      "left_law_max": 0.0,
+      "left_kernel_size": 168,
+      "right_law_max": 0.0,
+      "right_kernel_size": 168
+    }
+  },
+  "energy_99_9": {
+    "raw_left": {
+      "rank_initial": 32,
+      "rank_uncapped": 32,
+      "rank_corrected": 13,
+      "eta_initial": 1.0,
+      "eta_corrected": 0.4797639750488071,
+      "projector_distance": 0.7925002185512314,
+      "projector_distance_frobenius": 5.31625308259198,
+      "fraction_initial_span_lost": 0.7384772943463861,
+      "gap": 0.1115882222962653,
+      "top_eigenvalue": 0.6589744093167365,
+      "raw_left_residual": 0.8204368672202597,
+      "raw_right_residual": 0.8077640045173501,
+      "block_dimensions": {
+        "6": 6,
+        "7": 7
+      },
+      "signed_energy_change": 0.5202360249511929
+    },
+    "raw_right": {
+      "rank_initial": 32,
+      "rank_uncapped": 32,
+      "rank_corrected": 20,
+      "eta_initial": 1.0,
+      "eta_corrected": 0.696685191180706,
+      "projector_distance": 0.6966500318574599,
+      "projector_distance_frobenius": 5.023614821831386,
+      "fraction_initial_span_lost": 0.5818235293456877,
+      "gap": 0.05506204282146654,
+      "top_eigenvalue": 0.7913438454142047,
+      "raw_left_residual": 0.8488984403346599,
+      "raw_right_residual": 0.7801620337121904,
+      "block_dimensions": {
+        "6": 6,
+        "7": 14
+      },
+      "signed_energy_change": 0.30331480881929396
+    },
+    "effective_left": {
+      "rank_initial": 30,
+      "rank_uncapped": 30,
+      "rank_corrected": 13,
+      "eta_initial": 0.9993097356380062,
+      "eta_corrected": 0.5427705949739063,
+      "projector_distance": 0.7869276750598136,
+      "projector_distance_frobenius": 5.160229852276628,
+      "fraction_initial_span_lost": 0.7271328688054484,
+      "gap": 0.12076679867959972,
+      "top_eigenvalue": 0.6401077241798934,
+      "raw_left_residual": 0.82353550919865,
+      "raw_right_residual": 0.8098111163851078,
+      "block_dimensions": {
+        "6": 6,
+        "7": 7
+      },
+      "signed_energy_change": 0.45653914066409984
+    },
+    "effective_right": {
+      "rank_initial": 30,
+      "rank_uncapped": 30,
+      "rank_corrected": 20,
+      "eta_initial": 0.9992209063018145,
+      "eta_corrected": 0.837393111860244,
+      "projector_distance": 0.6852751728217726,
+      "projector_distance_frobenius": 4.845627216810588,
+      "fraction_initial_span_lost": 0.5580017187382588,
+      "gap": 0.04501894877799617,
+      "top_eigenvalue": 0.7880979512973975,
+      "raw_left_residual": 0.8533628495213704,
+      "raw_right_residual": 0.77684108667874,
+      "block_dimensions": {
+        "6": 6,
+        "7": 14
+      },
+      "signed_energy_change": 0.16182779444157047
+    },
+    "output": {
+      "rank_initial": 52,
+      "rank_uncapped": 52,
+      "rank_corrected": 0,
+      "eta_initial": 0.9990130875041912,
+      "eta_corrected": 0.0,
+      "projector_distance": 0.9999999999999999,
+      "projector_distance_frobenius": 7.211102550927977,
+      "fraction_initial_span_lost": 0.9999999999999999,
+      "gap": 0.01687899560746481,
+      "top_eigenvalue": 0.4831210043925352,
+      "raw_left_residual": 0.7765974901714293,
+      "raw_right_residual": 0.7214010226612358,
+      "block_dimensions": {},
+      "signed_energy_change": 0.9990130875041912
+    }
+  },
+  "cutoff_comparison": {
+    "raw_left": {
+      "minimum_included_score": 0.10031690049998648,
+      "maximum_excluded_score": 0.014826168505041478,
+      "positive_cutoff_exists_for_nonempty_support": true,
+      "admissible_joint_kernel_size": 1,
+      "differences": {
+        "0.005": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.01": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.05": {
+          "logit_only": [],
+          "embedding_only": []
+        }
+      }
+    },
+    "raw_right": {
+      "minimum_included_score": 0.10031690049998648,
+      "maximum_excluded_score": 0.014826168505041478,
+      "positive_cutoff_exists_for_nonempty_support": true,
+      "admissible_joint_kernel_size": 1,
+      "differences": {
+        "0.005": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.01": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.05": {
+          "logit_only": [],
+          "embedding_only": []
+        }
+      }
+    },
+    "effective_left": {
+      "minimum_included_score": 0.10031690049998648,
+      "maximum_excluded_score": 0.014826168505041478,
+      "positive_cutoff_exists_for_nonempty_support": true,
+      "admissible_joint_kernel_size": 1,
+      "differences": {
+        "0.005": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.01": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.05": {
+          "logit_only": [],
+          "embedding_only": []
+        }
+      }
+    },
+    "effective_right": {
+      "minimum_included_score": 0.10031690049998648,
+      "maximum_excluded_score": 0.014826168505041478,
+      "positive_cutoff_exists_for_nonempty_support": true,
+      "admissible_joint_kernel_size": 1,
+      "differences": {
+        "0.005": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.01": {
+          "logit_only": [
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.05": {
+          "logit_only": [],
+          "embedding_only": []
+        }
+      }
+    },
+    "output": {
+      "minimum_included_score": null,
+      "maximum_excluded_score": 0.23346353289892624,
+      "positive_cutoff_exists_for_nonempty_support": false,
+      "admissible_joint_kernel_size": 168,
+      "differences": {
+        "0.005": {
+          "logit_only": [
+            "6",
+            "7",
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.01": {
+          "logit_only": [
+            "6",
+            "7",
+            "8"
+          ],
+          "embedding_only": []
+        },
+        "0.05": {
+          "logit_only": [
+            "6",
+            "7"
+          ],
+          "embedding_only": []
+        }
+      }
+    }
+  },
+  "complex_character_order": [
+    "trivial",
+    "3",
+    "3bar",
+    "6",
+    "7",
+    "8"
+  ],
+  "original_source_label": "results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/checkpoints/m64_d32_1m_seed0.pt"
+}

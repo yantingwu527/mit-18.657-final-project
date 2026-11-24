@@ -1,0 +1,33 @@
+{
+  "run": "m64_d32_100k_seed0",
+  "architecture": "separate",
+  "step": 100000,
+  "parent_run": null,
+  "dataset_sha256": "cf29e6c4e897a4e78209e7014e69aa11b36d1f8d217f9b8770d3a98cd63fb5b2",
+  "first_recorded_train_99": null,
+  "first_recorded_validation_99": null,
+  "prediction_measurements": 1001,
+  "report_diagnostic_measurements": 0,
+  "metrics": {
+    "train": {
+      "correct": 3916,
+      "count": 11290,
+      "accuracy": 0.34685562444641277,
+      "loss": 2.7042810713091447
+    },
+    "validation": {
+      "correct": 13,
+      "count": 2822,
+      "accuracy": 0.004606661941885188,
+      "loss": 9.006355324741742
+    }
+  },
+  "source": {
+    "checkpoint": "https://github.com/yantingwu527/mit-18.657-final-project/blob/56caa754b90a37993bbaa99bbd4199aff904613d/results/psl2_f7/psl2_f7_reproducible_2026-11-15.zip::psl2_f7_reproducible/checkpoints/m64_d32_100k_seed0.pt",
+    "checkpoint_sha256": "bdc04acad02be339a3366175682b2c5e49397e98ac22a9d789a26ee7931c3ad2",
+    "config_sha256": "435a3b3a748372c617432afa338136f28fb8ca5f25e33e317761cf6abaea4eea",
+    "summary_sha256": "0f56d703ed5fcb516091c965af3401823a186f362df95f5dd228802a9bd891ee",
+    "metrics_sha256": "8cfc7578ed33a61dc1ea369859d1a4d44f81a25432769985faa2ee09edbcfbed"
+  },
+  "raw_optimizer_state_exported": false
+}

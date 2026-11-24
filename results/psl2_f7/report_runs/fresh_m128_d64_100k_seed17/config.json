@@ -1,0 +1,22 @@
+{
+  "m": 128,
+  "d": 64,
+  "updates": 100000,
+  "learning_rate": 0.001,
+  "betas": [
+    0.9,
+    0.98
+  ],
+  "eps": 1e-08,
+  "weight_decay": 1.0,
+  "train_fraction": 0.4,
+  "validation_fraction": 0.1,
+  "initialization_seed": 17,
+  "split_seed": 1,
+  "label_seed": 2,
+  "device": "mps",
+  "dtype": "float32",
+  "evaluation_interval": 100,
+  "checkpoint_interval": 1000,
+  "parent_run": null
+}
